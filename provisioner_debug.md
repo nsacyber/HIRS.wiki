@@ -6,7 +6,7 @@ There are several potential issues with the hirs-provisioner application that ca
 1. [Cannot download Truststore](#cannot-download-truststore)
 1. [Handshake failure](#handshake-failure)
 
-### Error Connect Context 12305
+### Error Connect Context 12305 (TPM 1.2 devices only)
 **Background**: The HIRS Provisioner communicates to the TPM via the tscd service. The tcsd service needs the TPM to be enabled and activated before it can communicate to the TPM.
 
 **Provisioner Error Output**```Exception in thread "main" hirs.tpm.tss.command.CommandException: Encountered Error Connect Context 12305 ```

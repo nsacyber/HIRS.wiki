@@ -42,19 +42,26 @@ Currently the ACA and TPM Provisioner only support TPM 1.2. TPM 2.0 support is e
 The ACA support installation packages for RPM based systems (e.g. Redhat, Centos, etc.) 7.X release.
 
 ### What Operating systems will the TPM provisioner support?
-The TPM provisioner will support both RPM and Deb based Systems (Ubuntu 16.X). 
+The HIRS ACA supports installation on CentOS 6 and 7 instances. The TPM provisioner will support both Centos 6 and 7 RPMs with future plans for Deb based Systems (Ubuntu 16.X). Note that due to limitation of the version of tpm-tools in Centos 6, the Supply Chain validation feature will not work in Centos 6.
+
+| OS | ACA          | TPM 1.2 AIC        | TPM 1.2 Supply Chain | TPM 2.0 AIC | TPM 2.0 Supply Chain |
+|--------------|----------------|------------|------------|------------|------------|
+| Centos 6         |Yes  | Yes | No | No | No |
+| Centos 7         |Yes  | Yes | Yes | Yes | Yes |
 
 ### What devices and/or specific TPM's has the TPM provisioner been tested on?
 | Manufacturer | Model          | TPM        |
 |--------------|----------------|------------|
 | Dell         |OptiPlex  9020  | STM 1.2.1.1|
 | Dell         |PowerEdge R630  | WEC 1.2.4.15|
+| Dell         |Precision 7520  | Nuvoton NPCT6xx   |
+| Dell         |Optiplex 7040   | Nuvoton NPCT6xx  |
 | HP           |ProLiant DL360p | Infineon 1.2.3.17 |
-
+| HP           |EliteBook 850 G3| Infineon SLB 9670 TPM2.0   |
+  
 ### How can I get involved with ACA development?
 Currently we are still setting up the Project on Github, but expect to setup pull requests for the general public soon.  
 ### What future capabilities are envisioned for the ACA?
 Future (planned) capabilities include:
-* TPM 2.0 support
 * Manifest (SWID based) golden baselines
 * Update to the to be released version of the Platform Credential specification.

@@ -4,7 +4,7 @@ This page describes downloading, installing, setting up, and using the open sour
 
 The HIRS Attestation Certificate Authority (ACA) supports installation on CentOS 6 and 7 instances.
 
-This HIRS Provisioner supports installation on CentOS 6 and 7 with support for Ubuntu 16 planned for the future.
+The HIRS Provisioner supports both types of TPMs: 1.2 and 2.0. TPM 1.2 support is available on CentOS 6 and 7. Due to the limitations on the libraries available on CentOS 6, TPM 2.0 support is only available on CentOS 7.   
 
 # Before You Begin
 
@@ -13,59 +13,85 @@ Confirm that the target environments for both the ACA and the Provisioner (which
 1. The OS must be installed and configured for networking prior to installation. This should include:
 
    1. An administrative account that will be used for installing HIRS. 
-   1. A Fully Qualified Domain Name (FQDN) be assigned to the server running the ACA and that the DNS system will resolve the name to an address. This is important for the certificate verification that FQDN be used and the name is resolvable by DNS.
+   1. A Fully Qualified Domain Name (FQDN) be assigned to the server running the ACA and 
+   1. A DNS system will resolve the name to an address. The certificate verification will not be able to complete successfully if the FQDN is not resolvable by DNS.
 
 1. The hardware must meet the HIRS minimum requirements.
    1. HIRS ACA may be a virtual machine or physical device
-      1. Centos 6 or 7 os
+      1. Centos 6 (latest) or 7.X os
       1. 50GB HD space
       1. 6GB RAM
-   1. The Client device must have a TPM 1.2, and the TPM must be cleared and enabled in the BIOS. The settings for the TPM are generally found in the BIOS/UEFI setup application which is specific the platform hosting the TPM. Refer to the server/desktop user manuals for instruction on how to enable/clear the TPM.
+   1. The Client device must have a TPM 1.2 or TPM 2.0, and the TPM must be cleared and enabled in the BIOS/UEFI setup. The settings for the TPM are generally found in the BIOS/UEFI setup application which is specific the platform hosting the TPM. Refer to the server/desktop user manuals for instruction on how to enable/clear the TPM.
 
 1. The Provisioner will need connectivity to the ACA. Check that any firewalls between the ACA server and Provisioner have port 8443 enabled.
 
-1. Setup an OS repository for the device. The HIRS installation package will attempt to install its dependencies for the system local software repository if they are not currently installed. It is highly suggested that an repository be setup prior to avoid dependency issues. Dependencies for the HIRS-Provisioner include:
+1. Setup an OS repository for the device. The HIRS installation package will attempt to install its dependencies for the system local software repository if they are not currently installed. It is highly suggested that an repository be setup prior to avoid dependency issues. 
 
-  1. Java 1.8 (latest version)
-  1. gcc
-  1. TrouSerS
-  1. tpm-tools
+  1. Dependencies for the HIRS-Provisioner using TPM 1.2 provisioning include:
+        1. Java 1.8 (latest version)
+        1. gcc
+        1. TrouSerS
+        1. tpm-tools
+  1. To perform TPM 2.0 provisioning (latest version unless otherwise noted):
+        1. Java 1.8 (latest version)
+        1. gcc
+        1. tpm2-tss
+        1. tpm2-tools (1.1 or 3.0.1)
+        1. log4cplus (requires epel-release)
+        1. protobuf
+        1. re2 (requires epel-release)
+        1. lshw
+   1. Dependencies for the HIRS Attestation CA include:
+        1. Java 1.8 (latest version)
+        1. Tomcat (latest version)
+        1. MySQL/MariaDB (latest version)
 
-Dependencies for the HIRS Attestation CA include
+## Getting the HIRS ACA and Provisioner
 
-1. Java 1.8 (latest version)
-1. Tomcat (latest version)
-
-Getting the HIRS ACA and Provisioner
-
-Currently, the HIRS ACA and Provisioner are provided as a set of CentOS 6 and 7 RPMs. In the future, the full source of these packages will be released along with documentation for building these packages. To get the currently released packages, clone the repo with:
-```
-$ git clone <path_to_repo> <directory>
-```
-This will clone the RPMs into <directory> which will contain six RPMs: HIRS_AttestationCA*.rpm, HIRS_Provisioner*.rpm, and tpm_module*.rpm for both CentOS 6 and 7.
+Currently, the HIRS ACA and Provisioner are provided as a set of CentOS 6 and 7 RPMs. In the future, the full source of these packages will be released along with documentation for building these packages. TTo download the currently released packages, visit the 'Releases' page.
 
 ## Installing the ACA
 
-To install the ACA, navigate to the directory where the HIRS repo was cloned and:
-```
-yum install HIRS_AttestationCA*.rpm
-```
+o install the ACA, navigate to directory where the ACA was downloaded from the release page and enter the following command:<br>
+`> sudo yum localinstall HIRS_AttestationCA*.rpm`
+
+### Testing the install:
+
+After the ACA is installed, the HIRS ACA Portal should be up and running 
+
+In your browser, navigate to the ACA Portal URL:
+`https://<ACAserveraddress>:8443/HIRS_AttestationCAPortal/`
+
+On installation, the ACA creates a self signed certificate to use as its SSL certificate. This may produce a warning in your browser. Once you acknowledge the warning, and perhaps configure an exception, the following page should appear:
+
+Note that there may be delay after installing the ACA RPM as it starts up for the first time.  The ACA portal will shortly be available via the browser.
+
 ## Installing the Provisioner
 
 The Provisioner is intended to be run on a host device with a TPM. It does not have to be installed on the HIRS ACA, but can be if the HIRS ACA is on a device with a TPM. 
 
-To install the Provisioner, navigate to the directory where the HIRS repo was cloned and:
-```
-yum install tpm_module*.rpm
-yum install HIRS_Provisioner*.rpm
-```
+To install the Provisioner, you will need to determine if the TPM is version 1.2 or 2.0. If you are not sure, the following command should provide a hint. Ensure that the TPM is enabled in your BIOS/UEFI before running the command:<br>
+`> dmesg | grep -i tpm_tis `
+
+
+There are different RPMs for TPM 1.2 and TPM 2.0. For TPM 1.2 there are 2 RPMs to install which are available on the release page. 
+
+For TPM 1.2 devices perform the following <br>
+`> yum localinstall tpm_module*.rpm`<br>
+`> yum localinstall HIRS_Provisioner*.rpm`
+
+>**NOTE**: Before installing the Provisioner on a device with a 2.0 TPM, it is important to know which version of `tpm2-tools` you have installed: 1.1.0 or 3.0.1. Each version requires its own process to manage access to the TPM. 1.1.0 uses a process called `resourcemgr`; 3.0.1 uses a process called `tpm2-abrmd`, which must be running as the `tss` user. If neither or both are running, or if the wrong one is running, provisioning will fail because communication with the TPM will fail. You can test for these processes running by using the commands `ps aux | grep resourcemgr` and `ps aux | grep abrmd`, respectively.
+
+For TPM 2.0 devices only 1 RPM is needed:<br>
+`> yum localinstall hirs-provisioner-tpm2*.rpm`
+
 ### Provisioner Setup
 
-After installing the Provisioner, it is necessary to perform a few configuration steps:
-```
-$ hirs-provisioner -c
-```
-This produces a default hirs-site.config in /etc/hirs. This default setup must be edited. The file should look like the following:
+The first step in configuring the installed provisioner is to point it to the ACA. Using the TPM 1.2 Provisioner, generate the hirs-site.config with the following command:
+
+`> hirs-provisioner -c`
+
+This produces a default hirs-site.config in /etc/hirs. Using the TPM 2.0 Provisioner, this file is generated by RPM install. This default setup must be edited. The file should look like the following:
 ```
 #*******************************************
 #* HIRS site configuration properties file
@@ -82,24 +108,8 @@ BROKER_PORT=61616
 PORTAL_FQDN=
 PORTAL_PORT=8443
 ```
-The ATTESTATION_CA_FQDN and ATTESTATION_CA_PORT keys should be set to the hostname of the server running the ACA and the port on that server the ACA is configured to listen on (8443 by default), respectively. The BROKER_FQDN and PORTAL_FQDN should also be set to the hostname of the server running the ACA. TPM_ENABLED should be set to true.
-
+The ATTESTATION_CA_FQDN and ATTESTATION_CA_PORT keys should be set to the hostname of the server running the ACA and the port on that server the ACA is configured to listen on (8443 by default), respectively. The BROKER_FQDN and PORTAL_FQDN should also be set to the hostname of the server running the ACA. TPM_ENABLED should be set to true and IMA_ENABLED should be set to false.
 
 ### Testing the install:
 
-After the ACA is installed, the The HIRS Portal should be up and running 
-
-HIRS_Server package. Portal URL:
-```
-https://ACAserveraddress:8443/HIRS_AttestationCAPortal/
-```
-# Provisioning
-
-To provision the provisioning process use the following command on the TPM enabled device on which the HIRS_Provisoner was installed:
-```
-$ hirs-provisioner -p
-```
-If successful the HIRS provisioner should have provided status indicating success.
-
-Check the HIRS_AttestationCA portals validation report page for a status successful entry from the provisioner. Note that the default setting is for the AttestationCA Policy is to not check Endorsement or Platform credentials. This requires import of the Certificate Trust Chains (PKI Certificates used to validate Endorsement or Platform Certs) via the HIRS_AttestationCA portal.
-
+Follow the [Getting Started Guide](Gettingstarted) to test provisioning of the TPM and performing supply chain validation.

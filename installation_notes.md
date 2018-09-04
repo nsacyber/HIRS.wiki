@@ -63,7 +63,7 @@ In your browser, navigate to the ACA Portal URL:
 `https://<ACAserveraddress>:8443/HIRS_AttestationCAPortal/`
 
 On installation, the ACA creates a self signed certificate to use as its SSL certificate. This may produce a warning in your browser. Once you acknowledge the warning, and perhaps configure an exception, the following page should appear:
-
+![ACA_Default_Page](https://github.com/nsacyber/HIRS/blob/master/images/ACA_Default_Screen.jpg)
 Note that there may be delay after installing the ACA RPM as it starts up for the first time.  The ACA portal will shortly be available via the browser.
 
 ## Installing the Provisioner
@@ -78,12 +78,12 @@ There are different RPMs for TPM 1.2 and TPM 2.0. For TPM 1.2 there are 2 RPMs t
 
 For TPM 1.2 devices perform the following <br>
 `> yum localinstall tpm_module*.rpm`<br>
-`> yum localinstall HIRS_Provisioner*.rpm`
+`> yum localinstall HIRS_Provisioner_TPM_1_2*.rpm`
 
 >**NOTE**: Before installing the Provisioner on a device with a 2.0 TPM, it is important to know which version of `tpm2-tools` you have installed: 1.1.0 or 3.0.1. Each version requires its own process to manage access to the TPM. 1.1.0 uses a process called `resourcemgr`; 3.0.1 uses a process called `tpm2-abrmd`, which must be running as the `tss` user. If neither or both are running, or if the wrong one is running, provisioning will fail because communication with the TPM will fail. You can test for these processes running by using the commands `ps aux | grep resourcemgr` and `ps aux | grep abrmd`, respectively.
 
 For TPM 2.0 devices only 1 RPM is needed:<br>
-`> yum localinstall hirs-provisioner-tpm2*.rpm`
+`> yum localinstall HIRS_Provisioner_TPM_2_0*.rpm`
 
 ### Provisioner Setup
 

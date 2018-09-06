@@ -48,11 +48,11 @@ Confirm that the target environments for both the ACA and the Provisioner (which
 
 ## Getting the HIRS ACA and Provisioner
 
-Currently, the HIRS ACA and Provisioner are provided as a set of CentOS 6 and 7 RPMs. In the future, the full source of these packages will be released along with documentation for building these packages. TTo download the currently released packages, visit the 'Releases' page.
+Currently, the HIRS ACA and Provisioner are provided as a set of CentOS 6 and 7 RPMs. In the future, the full source of these packages will be released along with documentation for building these packages. TTo download the currently released packages, visit the ['Releases'](https://github.com/nsacyber/HIRS/releases/) page.
 
 ## Installing the ACA
 
-o install the ACA, navigate to directory where the ACA was downloaded from the release page and enter the following command:<br>
+o install the ACA, navigate to directory where the ACA was downloaded from the [release page](https://github.com/nsacyber/HIRS/releases/) and enter the following command:<br>
 `> sudo yum localinstall HIRS_AttestationCA*.rpm`
 
 ### Testing the install:
@@ -74,7 +74,7 @@ To install the Provisioner, you will need to determine if the TPM is version 1.2
 `> dmesg | grep -i tpm_tis `
 
 
-There are different RPMs for TPM 1.2 and TPM 2.0. For TPM 1.2 there are 2 RPMs to install which are available on the release page. 
+There are different RPMs for TPM 1.2 and TPM 2.0. For TPM 1.2 there are 2 RPMs to install which are available on the [release page](https://github.com/nsacyber/HIRS/releases/). 
 
 For TPM 1.2 devices perform the following <br>
 `> yum localinstall tpm_module*.rpm`<br>

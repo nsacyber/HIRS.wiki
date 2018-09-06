@@ -325,6 +325,6 @@ To clarify using the same `package.centos.sh` example, the complete path to one 
 
 ## Installing Packages
 
-To install any of the HIRS packages produced via this guide, please refer to the [Installation Notes](Installation-Notes) for more details.
+To install any of the HIRS packages produced via this guide, please refer to the [Installation Notes](installation_notes) for more details.
 
 (**IMPORTANT:** Runtime dependencies may differ from the developer dependencies and tools discussed herein. Please ensure that all of the dependencies specified in the Installation Notes are installed for the packages' corresponding runtime environments.)

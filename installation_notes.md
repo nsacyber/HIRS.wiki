@@ -18,7 +18,7 @@ Confirm that the target environments for both the ACA and the Provisioner (which
 
 1. The hardware must meet the HIRS minimum requirements.
    1. HIRS ACA may be a virtual machine or physical device
-      1. Centos 6 (latest) or 7.X os
+      1. Centos 6 (latest) or 7.X OS
       1. 50GB HD space
       1. 6GB RAM
    1. The Client device must have a TPM 1.2 or TPM 2.0, and the TPM must be cleared and enabled in the BIOS/UEFI setup. The settings for the TPM are generally found in the BIOS/UEFI setup application which is specific the platform hosting the TPM. Refer to the server/desktop user manuals for instruction on how to enable/clear the TPM.
@@ -48,7 +48,7 @@ Confirm that the target environments for both the ACA and the Provisioner (which
 
 ## Getting the HIRS ACA and Provisioner
 
-Currently, the HIRS ACA and Provisioner are provided as a set of CentOS 6 and 7 RPMs. In the future, the full source of these packages will be released along with documentation for building these packages. TTo download the currently released packages, visit the ['Releases'](https://github.com/nsacyber/HIRS/releases/) page.
+Currently, the HIRS ACA and Provisioner are provided as a set of CentOS 6 and 7 RPMs. In the future, the full source of these packages will be released along with documentation for building these packages. To download the currently released packages, visit the ['Releases'](https://github.com/nsacyber/HIRS/releases/) page.
 
 ## Installing the ACA
 
@@ -113,6 +113,11 @@ PORTAL_FQDN=
 PORTAL_PORT=8443
 ```
 The ATTESTATION_CA_FQDN and ATTESTATION_CA_PORT keys should be set to the hostname of the server running the ACA and the port on that server the ACA is configured to listen on (8443 by default), respectively. The BROKER_FQDN and PORTAL_FQDN should also be set to the hostname of the server running the ACA. TPM_ENABLED should be set to true and IMA_ENABLED should be set to false.
+
+### Install PACCOR
+To install the Provisioner you will need the [latest RPM package](https://github.com/nsacyber/HIRS/releases/).
+Once downloaded, perform the following: <br>
+`> sudo yum install paccor-*.rpm` 
 
 ### Testing the install:
 

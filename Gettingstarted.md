@@ -1,19 +1,20 @@
 # HIRS ACA Getting Started Guide for Centos 7.4 or Newer
 
-1. Setup the Attestation CA and Client
-  1. [Install a HIRS Server](Installation-Notes#installing-the-aca) 
-  2. Enable your client device's TPM in its BIOS (typically defaults to disabled)
-  3. [Install the HIRS provisioner](Installation-Notes#installing-the-provisioner) on a TPM-enabled device
-  4. [Test the HIRS Client/Server setup](#test-the-hirs-client_server-setup)
-2. Configure the Attestation CA to perform Endorsement Credential Validation
-  1. Determine the TPM Manufacturer using the [ACA Portal](#using-the-aca-portal) or the [command line utilities](#using-the-command-line). 
-  2. [Download the TPM Manufacturers trust chains](#download-tpm-trust-chains)
-  3. [Upload TPM trusted certificates to the ACA](#upload-trusted-certificates-into-the-aca)
-  4. [Test the EK Credential Validation](#test-ek-credential-validation)
-3. Configure the Attestation CA to perform Platform Credential Validation
-     1. [Generating Platform Certificate Test Patterns](#generating-platform-certificate-test-patterns)
-     2. [Upload the Platform Credential and self-signed root test CA certificates into the ACA](#upload-platform-credentials-into-the-aca)
-     3. [Test the Credential validation on the device with the TPM](#platform-credential-validation)
+1. Setup the Attestation CA and Client (refers to the [Installation Notes](https://github.com/nsacyber/HIRS/wiki/installation_notes) page)
+   1. [Install a HIRS Server](https://github.com/nsacyber/HIRS/wiki/installation_notes#installing-the-aca) 
+   1. Enable your client device's TPM in its BIOS (typically defaults to disabled)
+   1. [Install the HIRS provisioner](https://github.com/nsacyber/HIRS/wiki/installation_notes#installing-the-provisioner) on a TPM-enabled device
+   1. [Install the PACCOR utility](https://github.com/nsacyber/HIRS/wiki/installation_notes#install-paccor) on a TPM-enabled device.
+   1. [Test the HIRS Client/Server setup](#test-the-hirs-client_server-setup)
+1. Configure the Attestation CA to perform Endorsement Credential Validation
+   1. Determine the TPM Manufacturer using the [ACA Portal](#using-the-aca-portal) or the [command line utilities](#using-the-command-line). 
+   1. [Download the TPM Manufacturers trust chains](#download-tpm-trust-chains)
+   1. [Upload TPM trusted certificates to the ACA](#upload-trusted-certificates-into-the-aca)
+   1. [Test the EK Credential Validation](#test-ek-credential-validation)
+1. Configure the Attestation CA to perform Platform Credential Validation
+   1. [Generating Platform Certificate Test Patterns](#generating-platform-certificate-test-patterns)
+   1. [Upload the Platform Credential and self-signed root test CA certificates into the ACA](#upload-platform-credentials-into-the-aca)
+     1. [Test the Credential validation on the device with the TPM](#platform-credential-validation)
 
 # Test the HIRS Client_Server setup
 

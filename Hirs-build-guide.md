@@ -143,6 +143,12 @@ For further information regarding necessary versions of repositories known to ho
 
 The following commands have been provided to quickly install the necessary developer dependencies for known supported environments.
 
+##### Debian
+
+```
+sudo apt-get install cmake make git g++ doxygen graphviz protobuf-compiler cppcheck liblog4cplus-dev libssl-dev libprotobuf-dev libre2-dev libsapi-dev
+```
+
 ##### RHEL
 
 ```

@@ -42,6 +42,7 @@ The [Gradle Build Tool](https://gradle.org/) is used to generate platform-depend
 * Build-essential (Debian-based environments)
 * Devscripts (Debian-based environments)
 * Lintian (Debian-based environments)
+* Debhelper (Debian-based environments)
 
 #### Libraries
 
@@ -56,7 +57,7 @@ The following commands have been provided to quickly install the necessary devel
 ##### Debian
 
 ```
-sudo apt-get install openjdk-8-jdk protobuf-compiler build-essential devscripts lintian
+sudo apt-get install openjdk-8-jdk protobuf-compiler build-essential devscripts lintian debhelper
 ```
 
 ##### RHEL
@@ -259,6 +260,7 @@ A number of developer dependencies and tools should be installed before attempti
 * Build-essential (Debian-based environments)
 * Devscripts (Debian-based environments)
 * Lintian (Debian-based environments)
+* Debhelper (Debian-based environments)
 
 #### Developer Libraries
 
@@ -272,7 +274,7 @@ The following commands have been provided to quickly install the necessary devel
 ##### Debian
 
 ```
-sudo apt-get install make g++ build-essential devscripts lintian trousers libtspi-dev
+sudo apt-get install make g++ build-essential devscripts lintian debhelper trousers libtspi-dev
 ```
 
 ##### RHEL

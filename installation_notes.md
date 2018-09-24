@@ -27,12 +27,15 @@ Confirm that the target environments for both the ACA and the Provisioner (which
 
 1. Setup an OS repository for the device. The HIRS installation package will attempt to install its dependencies for the system local software repository if they are not currently installed. It is highly suggested that an repository be setup prior to avoid dependency issues. 
 
-  1. Dependencies for the HIRS-Provisioner using TPM 1.2 provisioning include:
+  1. Dependencies for the HIRS-Provisioner using TPM 1.2 provisioning (Centos 6 or Centos 7) include:
         1. Java 1.8 (latest version)
         1. gcc
         1. TrouSerS
-        1. tpm-tools
-  1. To perform TPM 2.0 provisioning (latest version unless otherwise noted):
+        1. tpm-tools <br>
+```
+> sudo yum install java-1.8.0-openjdk gcc wget util-linux chkconfig sed initscripts coreutils dmidecode lshw trousers tpm-tools 
+```
+  6. To perform TPM 2.0 provisioning (Centos 7 latest version unless otherwise noted):
         1. Java 1.8 (latest version)
         1. gcc
         1. tpm2-tss
@@ -41,10 +44,22 @@ Confirm that the target environments for both the ACA and the Provisioner (which
         1. protobuf
         1. re2 (requires epel-release)
         1. lshw
-   1. Dependencies for the HIRS Attestation CA include:
+```
+> sudo yum install epel-release java-1.8.0-openjdk gcc log4cplus protobuf re2 lshw tpm2-tss tpm2-tools
+```
+   7. Dependencies for the HIRS Attestation CA include:
         1. Java 1.8 (latest version)
         1. Tomcat (latest version)
         1. MySQL/MariaDB (latest version)
+
+   ACA Dependency installation on Centos 6:
+```
+> sudo yum install mysql-server openssl tomcat6 java-1.8.0 rpmdevtools coreutils initscripts chkconfig sed grep iptables
+```
+   ACA Dependency installation on Centos 7:
+```
+> sudo yum install mariadb-server openssl tomcat java-1.8.0 rpmdevtools coreutils initscripts chkconfig sed grep firewalld
+```
 
 ## Getting the HIRS ACA and Provisioner
 

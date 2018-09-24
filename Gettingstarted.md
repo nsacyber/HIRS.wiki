@@ -131,7 +131,7 @@ Test patterns will be placed in the /opt/paccor/scripts/pc_testgen directory. Pe
 
 `> sudo chmod 744 /opt/paccor/scripts/pc_testgen/PCTestCA.example.com.pem`
 
-`> sudo chmod 744 /opt/paccor/scripts/pc_testgen/platform_cert.crt`
+`> sudo chmod 744 /opt/paccor/scripts/pc_testgen/platform_cert*.crt`
  
 ### Upload the Platform Manufacturer's CA Certificates
 The platform Manufactures CA Certificate (or the test CA certificate created (in the above sequence) needs to be uploaded in the ACA trust store. Select the ![AddIcon](https://github.com/nsacyber/HIRS/blob/master/images/AddIcon.jpg)symbol:

@@ -130,7 +130,7 @@ PORTAL_PORT=8443
 The ATTESTATION_CA_FQDN and ATTESTATION_CA_PORT keys should be set to the hostname of the server running the ACA and the port on that server the ACA is configured to listen on (8443 by default), respectively. The BROKER_FQDN and PORTAL_FQDN should also be set to the hostname of the server running the ACA. TPM_ENABLED should be set to true and IMA_ENABLED should be set to false.
 
 ### Install PACCOR
-To install the Provisioner you will need the [latest RPM package](https://github.com/nsacyber/HIRS/releases/).
+To install the Provisioner you will need the [latest RPM package](https://github.com/nsacyber/paccor/releases).
 Once downloaded, perform the following: <br>
 `> sudo yum install paccor-*.rpm` 
 

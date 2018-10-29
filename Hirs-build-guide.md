@@ -83,14 +83,24 @@ Two procedures for building with Gradle are described below.
 1. Import the root directory as a project into the [IntelliJ](https://www.jetbrains.com/idea) IDE. It should detect that it's a Gradle Project and that there's a Gradle Wrapper.
 2. Click `Build` > `Build Project`
 
-#### Building on the CLI
+#### Building on the CLI with Gradle Wrapper
 
 Only a few Gradle commands are necessary for building HIRS and its sub-projects. As mentioned in the previous section on [Gradle](#gradle), a Gradle Wrapper is provided and should be preferred when building the project. It's easily spotted as the `gradlew` and `gradlew.bat` files. The following commands use the wrapper. They can be used with Gradle directly, but this is discouraged.
 
 1. Navigate to the root of the HIRS project directory.
-2. Run the following command to build and test the project:
+2. Run the following command to build and test the ACA and TPM v1.2 Provisioner subprojects:
 ```
-./gradlew clean build
+./gradlew :HIRS_AttestationCA:clean :HIRS_AttestationCA:build :HIRS_Provisioner:clean :HIRS_Provisioner:build
+```
+
+#### Building on the CLI with Gradle
+
+(**IMPORTANT:** Please prefer using the provided [Gradle Wrapper](#building-on-the-cli-with-gradle-wrapper) in all cases. The only instance where direct use of Gradle is advised is when the target system does NOT have internet access to download the Gradle Wrapper's specified version of 2.10.)
+
+1. Navigate to the root of the HIRS project directory.
+2. Run the following command to build and test the ACA and TPM v1.2 Provisioner subprojects:
+```
+gradle :HIRS_AttestationCA:clean :HIRS_AttestationCA:build :HIRS_Provisioner:clean :HIRS_Provisioner:build
 ```
 
 ### Packaging
@@ -186,22 +196,22 @@ cmake ../
 make
 ```
 
-#### Building with Gradle
-
-(**NOTE:** This requires Gradle to be installed and placed on the path.)
-
-1. Navigate to the root of the entire HIRS project.
-2. Run the following command:
-```
-gradle :HIRS_ProvisionerTPM2:fullBuild
-```
-
 #### Building with Gradle Wrapper
 
 1. Navigate to the root of the entire HIRS project.
 2. Run the following command:
 ```
 ./gradlew HIRS_ProvisionerTPM2:fullBuild
+```
+
+#### Building with Gradle
+
+(**IMPORTANT:** Please prefer using the provided [Gradle Wrapper](#building-with-gradle-wrapper) in all cases. The only instance where direct use of Gradle is advised is when the target system does NOT have internet access to download the Gradle Wrapper's specified version of 2.10.)
+
+1. Navigate to the root of the entire HIRS project.
+2. Run the following command:
+```
+gradle :HIRS_ProvisionerTPM2:fullBuild
 ```
 
 By default, each of these builds will gather additional third-party dependencies, run a style check with `cpplint.py`, run static analysis with `cppcheck`, run the unit test suite, and will generate code documentation (which is placed in the `/docs` directory of the `HIRS_ProvisionerTPM2` sub-project.)
@@ -291,7 +301,7 @@ The `TPM_Module` predates the TPM v2.0 Client Provisioner by a number of years, 
 
 Please ensure the dependencies referenced in the previous [section](#development-environment-setup-2) are installed before attempting to build.
 
-At this point, there is only one way to build the `TPM_Module` and that involves the Make tool. For this sub-project, there are only two targets for Make. One builds the sub-project, and the other cleans it.
+At this point, there are two ways to build the `TPM_Module` either directly with Make or indirectly with the Gradle Wrapper using Make behind the scenes. For this sub-project, there are only two targets for Make. One builds the sub-project, and the other cleans it.
 
 #### Building with Make
 
@@ -302,7 +312,15 @@ At this point, there is only one way to build the `TPM_Module` and that involves
 make
 ```
 
-When its done, there should be a `tpm_module` binary in the current directory.
+#### Building with Gradle Wrapper
+
+1. Navigate to the root of the HIRS project.
+2. Run the following command:
+```
+./gradlew :tpm_module:fullBuild
+```
+
+Regardless of which method is used, there should be a `tpm_module` binary in the `/tpm_module` directory under the root of the HIRS project when they finish.
 
 ### Packaging
 

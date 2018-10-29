@@ -4,21 +4,67 @@ This guide is designed to provide a developer with the information and resources
 
 ## Table of Contents
 
-* [ACA Server and TPM v1.2 Client Provisioner](#aca-server-and-tpm-v12-client-provisioner)
+* [Quick-Start Complete Build](#quick-start-complete-build)
     * [Development Environment Setup](#development-environment-setup)
     * [Building](#building)
     * [Packaging](#packaging)
-* [TPM v2.0 Client Provisioner](#tpm-v20-client-provisioner)
+* [ACA Server and TPM v1.2 Client Provisioner](#aca-server-and-tpm-v12-client-provisioner)
     * [Development Environment Setup](#development-environment-setup-1)
     * [Building](#building-1)
     * [Packaging](#packaging-1)
-* [TPM_Module](#tpm_module)
+* [TPM v2.0 Client Provisioner](#tpm-v20-client-provisioner)
     * [Development Environment Setup](#development-environment-setup-2)
     * [Building](#building-2)
     * [Packaging](#packaging-2)
+* [TPM_Module](#tpm_module)
+    * [Development Environment Setup](#development-environment-setup-3)
+    * [Building](#building-3)
+    * [Packaging](#packaging-3)
 * [General HIRS Packaging](#general-hirs-packaging)
     * [Running the Packaging Scripts](#running-the-packaging-scripts)
 * [Installing Packages](#installing-packages)
+
+## Quick-Start Complete Build
+
+This convenience section has been provided to quickly get new developers and their environments setup in the minimal amount of time possible after cloning the HIRS project. Other sections go into more detail regarding the respective sub-projects, and it is highly encouraged that the reader glance through them as well to learn more about the tools and libraries used.
+
+### Development Environment Setup
+
+A number of tools should be installed before attempting to build any of the HIRS sub-projects.
+
+#### Dependency Install Commands
+
+The following commands have been provided to quickly install the necessary developer dependencies for known supported environments.
+
+##### Debian
+
+```
+sudo apt-get install openjdk-8-jdk protobuf-compiler build-essential devscripts lintian debhelper cmake make git g++ doxygen graphviz cppcheck liblog4cplus-dev libssl-dev libprotobuf-dev libre2-dev libsapi-dev trousers libtspi-dev
+```
+
+##### RHEL
+
+```
+sudo yum install java-1.8.0-openjdk-devel protobuf-compiler rpm-build epel-release cmake make git gcc-c++ doxygen graphviz cppcheck python libssh2-devel openssl log4cplus-devel protobuf-devel re2-devel tpm2-tss-devel trousers-devel
+```
+
+### Building
+
+For this quick-start guide, the preferred method for building will be described. For additional options in building the project, please read the section corresponding to the sub-project of interest.
+
+#### Building with Gradle Wrapper
+
+1. Navigate to the root of the entire HIRS project.
+2. Run the following command:
+```
+./gradlew clean build
+```
+
+This will automatically download the desired version of Gradle and pull all of the necessary Java dependencies that weren't installed in the previous section on [Development Environment Setup](#development-environment-setup).
+
+### Packaging
+
+Please refer to the section on [General HIRS Packaging](#general-hirs-packaging) for more details.
 
 ## ACA Server and TPM v1.2 Client Provisioner
 
@@ -88,7 +134,7 @@ Two procedures for building with Gradle are described below.
 Only a few Gradle commands are necessary for building HIRS and its sub-projects. As mentioned in the previous section on [Gradle](#gradle), a Gradle Wrapper is provided and should be preferred when building the project. It's easily spotted as the `gradlew` and `gradlew.bat` files. The following commands use the wrapper. They can be used with Gradle directly, but this is discouraged.
 
 1. Navigate to the root of the HIRS project directory.
-2. Run the following command to build and test the ACA and TPM v1.2 Provisioner subprojects:
+2. Run the following command to build and test the ACA and TPM v1.2 Provisioner sub-projects:
 ```
 ./gradlew :HIRS_AttestationCA:clean :HIRS_AttestationCA:build :HIRS_Provisioner:clean :HIRS_Provisioner:build
 ```
@@ -98,7 +144,7 @@ Only a few Gradle commands are necessary for building HIRS and its sub-projects.
 (**IMPORTANT:** Please prefer using the provided [Gradle Wrapper](#building-on-the-cli-with-gradle-wrapper) in all cases. The only instance where direct use of Gradle is advised is when the target system does NOT have internet access to download the Gradle Wrapper's specified version of 2.10.)
 
 1. Navigate to the root of the HIRS project directory.
-2. Run the following command to build and test the ACA and TPM v1.2 Provisioner subprojects:
+2. Run the following command to build and test the ACA and TPM v1.2 Provisioner sub-projects:
 ```
 gradle :HIRS_AttestationCA:clean :HIRS_AttestationCA:build :HIRS_Provisioner:clean :HIRS_Provisioner:build
 ```
@@ -206,7 +252,7 @@ make
 
 #### Building with Gradle
 
-(**IMPORTANT:** Please prefer using the provided [Gradle Wrapper](#building-with-gradle-wrapper) in all cases. The only instance where direct use of Gradle is advised is when the target system does NOT have internet access to download the Gradle Wrapper's specified version of 2.10.)
+(**IMPORTANT:** Please prefer using the provided [Gradle Wrapper](#building-with-gradle-wrapper-1) in all cases. The only instance where direct use of Gradle is advised is when the target system does NOT have internet access to download the Gradle Wrapper's specified version of 2.10.)
 
 1. Navigate to the root of the entire HIRS project.
 2. Run the following command:

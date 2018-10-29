@@ -193,7 +193,7 @@ make
 1. Navigate to the root of the entire HIRS project.
 2. Run the following command:
 ```
-gradle :HIRS_ProvisionerTPM2:fullBuild
+./gradlew :HIRS_ProvisionerTPM2:fullBuild
 ```
 
 #### Building with Gradle Wrapper

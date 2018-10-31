@@ -139,7 +139,7 @@ Once downloaded, perform the following: <br>
 Follow the [Getting Started Guide](Gettingstarted) to test provisioning of the TPM and performing supply chain validation.
 
 ### Notes on SeLinux
-The use of SeLinux with the default ("targeted") policy on Centos 7 is supported by a custom SeLinux policy file. As of the 1.1 release the SeLinux policy file that enables tomcat to use mysql will be installed by default when installing the HIRS ACA using the release rpm package. You will need to make sure you have the policycoresutils package to enable semodule used by the rpm. To enable the policy manually rin the following command as root:
+The use of SeLinux with the default ("targeted") policy on Centos 7 is supported by a custom SeLinux policy file. As of the 1.1 release the SeLinux policy file that enables tomcat to use mysql will be installed by default when installing the HIRS ACA using the release rpm package. You will need to make sure you have the policycoresutils package to enable semodule used by the rpm. To enable the policy manually run the following command as root:
 ```
 >sudo semodule -i /opt/hirs/extras/aca/tomcat-mysql-hirs.pp
 ```

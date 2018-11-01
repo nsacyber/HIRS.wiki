@@ -13,6 +13,11 @@ For experienced users who simply need to install the necessary TPM 2.0 Libraries
 * [Building/Installing TPM2-TSS and TPM2-Tools From Source](#buildinginstalling-tpm2-tss-and-tpm2-tools-from-source)
     * [Getting the Source](#getting-the-source)
     * [Building/Installing the Source](#buildinginstalling-the-source)
+* [Post-Installation](#post-installation)
+    * [Adding the tss User and User Group](#adding-the-tss-user-and-user-group)
+    * [Running the Daemon Manually](#running-the-daemon-manually)
+    * [Enabling the Service On Boot](#enabling-the-service-on-boot)
+    * [Additional Considerations](#additional-considerations)
 
 ## Environment Setup
 
@@ -124,3 +129,48 @@ sudo apt install ./HIRS_Provisioner_TPM_2_0*.deb
 ```
 
 For all other users, please consult your operating system's general means for supporting package installation. At this time, anything aside from CentOS and Ubuntu should be considered the wild west and your mileage will definitely vary.
+
+## Post-Installation
+
+After installing the desired TPM2 Software Stack, some minor configuration is recommended regarding the TPM2-Abrmd daemon.
+
+### Adding the `tss` User and User Group
+
+It is suggested that `tpm2-abrmd` be run as an unprivileged user, as opposed to root. As such, TPM2-Abrmd is configured to run using the `tss` user account. To create this user and its corresponding usergroup the following command is provided as a quick reference:
+```
+sudo useradd --system --user-group tss
+```
+
+### Running the Daemon Manually
+
+Once TPM2-Abrmd is installed, it is recommended that it be configured to run as a [service on system boot](#enabling-the-service-on-boot). Alternatively, one can start the daemon manually. The following commands have been provided to demonstrate this on systems with either a Hardware TPM or a TPM 2.0 Simulator (Software TPM)
+
+#### Hardware TPM
+```
+sudo -u tss tpm2-abrmd &
+```
+
+#### Software TPM
+```
+sudo -u tss tpm2-abrmd --tcti=socket &
+```
+
+### Enabling the Service on Boot
+
+In addition to adding the [new user account and group](#adding-the-tss-user-and-user-group), the TPM2-Abrmd should be configured to start on system boot. TPM2-Abrmd provides a Systemd service file during installation that should allow for enabling this quickly. The following commands have been provided to quickly enable it as a system service for environments that support Systemd.
+
+(**IMPORTANT:** This section can and should be skipped if a Software TPM is being used in place of a physical TPM-device, unless the Software TPM is also being enabled on boot.)
+
+If you just installed TPM2-Abrmd, then Systemd needs to be reloaded.
+```
+systemctl daemon-reload
+```
+
+If Systemd has been reloaded from either the above command or a system reboot, then the following command will enable TPM2-Abrmd as a service that will begin on system boot.
+```
+systemctl enable tpm2-abrmd.service
+```
+
+### Additional Considerations
+
+For any other issues, troubleshooting, or custom configuration, e.g. configuring SELinux, please consult the [TPM2-Abrmd Install Guide](https://github.com/tpm2-software/tpm2-abrmd/blob/master/INSTALL.md).

@@ -81,9 +81,15 @@ On installation, the ACA creates a self signed certificate to use as its SSL cer
 Note that there may be delay after installing the ACA RPM as it starts up for the first time.  The ACA portal will shortly be available via the browser.
 
 ## Installing PACCOR
-To install the Provisioner you will need the [latest RPM package](https://github.com/nsacyber/paccor/releases).
+
+The HIRS Provisioners depend on the [nsacyber/paccor](https://github.com/nsacyber/paccor) project for part of the provisioning process.
+
+In order to install and successfully run the Provisioner you will need to download the [latest RPM package](https://github.com/nsacyber/paccor/releases) from the PACCOR repository.
 Once downloaded, perform the following: <br>
-`> sudo yum install paccor-*.rpm` 
+
+`> sudo yum install paccor-*.rpm`
+
+**NOTE:** For users working in a non-RHEL environment, please use the same package manager to install both the PACCOR and Provisioner packages, e.g. `apt` in a DEB environment.
 
 ## Installing the Provisioner
 

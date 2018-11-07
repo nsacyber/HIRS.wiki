@@ -81,9 +81,16 @@ On installation, the ACA creates a self signed certificate to use as its SSL cer
 ![ACA_Default_Page](https://github.com/nsacyber/HIRS/blob/master/images/ACA_Default_Screen.jpg)
 Note that there may be delay after installing the ACA RPM as it starts up for the first time.  The ACA portal will shortly be available via the browser.
 
+## Installing PACCOR
+To install the Provisioner you will need the [latest RPM package](https://github.com/nsacyber/paccor/releases).
+Once downloaded, perform the following: <br>
+`> sudo yum install paccor-*.rpm` 
+
 ## Installing the Provisioner
 
 The Provisioner is intended to be run on a host device with a TPM. It does not have to be installed on the HIRS ACA, but can be if the HIRS ACA is on a device with a TPM. 
+
+Before installing the Provisioner, you must install [PACCOR](#installing-paccor), which is used by the Provisioner to collect information about the device on which it is running.
 
 To install the Provisioner, you will need to determine if the TPM is version 1.2 or 2.0. If you are not sure, the following command should provide a hint. Ensure that the TPM is enabled in your BIOS/UEFI before running the command:<br>
 `> dmesg | grep -i tpm_tis `
@@ -128,11 +135,6 @@ PORTAL_FQDN=
 PORTAL_PORT=8443
 ```
 The ATTESTATION_CA_FQDN and ATTESTATION_CA_PORT keys should be set to the hostname of the server running the ACA and the port on that server the ACA is configured to listen on (8443 by default), respectively. The BROKER_FQDN and PORTAL_FQDN should also be set to the hostname of the server running the ACA. TPM_ENABLED should be set to true and IMA_ENABLED should be set to false.
-
-### Install PACCOR
-To install the Provisioner you will need the [latest RPM package](https://github.com/nsacyber/paccor/releases).
-Once downloaded, perform the following: <br>
-`> sudo yum install paccor-*.rpm` 
 
 ### Testing the install:
 

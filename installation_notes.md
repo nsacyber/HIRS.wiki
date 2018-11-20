@@ -57,7 +57,7 @@ Confirm that the target environments for both the ACA and the Provisioner (which
 ```
    ACA Dependency installation on Centos 7:
 ```
-> sudo yum install mariadb-server openssl tomcat java-1.8.0 rpmdevtools coreutils initscripts chkconfig sed grep firewalld
+> sudo yum install mariadb-server openssl tomcat java-1.8.0 rpmdevtools coreutils initscripts chkconfig sed grep firewalld policycoreutils
 ```
 
 ## Getting the HIRS ACA and Provisioner
@@ -146,7 +146,7 @@ The ATTESTATION_CA_FQDN and ATTESTATION_CA_PORT keys should be set to the hostna
 Follow the [Getting Started Guide](Gettingstarted) to test provisioning of the TPM and performing supply chain validation.
 
 ### Notes on SeLinux
-The use of SeLinux with the default ("targeted") policy on Centos 7 is supported by a custom SeLinux policy file. As of the 1.1 release the SeLinux policy file that enables tomcat to use mysql will be installed by default when installing the HIRS ACA using the release rpm package. You will need to make sure you have the policycoresutils package to enable semodule used by the rpm. To enable the policy manually run the following command as root:
+The use of SeLinux with the default ("targeted") policy on Centos 7 is supported by a custom SeLinux policy file. As of the 1.1 release the SeLinux policy file that enables tomcat to use mysql will be installed by default when installing the HIRS ACA using the release rpm package. You will need to make sure you have the `policycoreutils` package to enable semodule used by the rpm. To enable the policy manually run the following command as root:
 ```
 >sudo semodule -i /opt/hirs/extras/aca/tomcat-mysql-hirs.pp
 ```

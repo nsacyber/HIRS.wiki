@@ -47,7 +47,7 @@ Confirm that the target environments for both the ACA and the Provisioner (which
         1. procps
 ```
 > sudo yum install epel-release
-> sudo yum install java-1.8.0-openjdk gcc log4cplus protobuf re2 tpm2-tss tpm2-tools libcurl procps-ng
+> sudo yum install java-1.8.0-openjdk gcc log4cplus protobuf re2 tpm2-tss tpm2-tools libcurl-devel procps-ng
 ```
    7. Dependencies for the HIRS Attestation CA include:
         1. Java 1.8 (latest version)

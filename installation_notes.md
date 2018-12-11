@@ -70,7 +70,7 @@ Currently, the HIRS ACA and Provisioner are provided as a set of CentOS 6 and 7 
 ## Installing the ACA
 
 o install the ACA, navigate to directory where the ACA was downloaded from the [release page](https://github.com/nsacyber/HIRS/releases/) and enter the following command:<br>
-`> sudo yum localinstall HIRS_AttestationCA*.rpm`
+`> sudo yum install HIRS_AttestationCA*.rpm`
 
 ### Testing the install:
 
@@ -107,13 +107,13 @@ To install the Provisioner, you will need to determine if the TPM is version 1.2
 There are different RPMs for TPM 1.2 and TPM 2.0. For TPM 1.2 there are 2 RPMs to install which are available on the [release page](https://github.com/nsacyber/HIRS/releases/). 
 
 For TPM 1.2 devices perform the following <br>
-`> yum localinstall tpm_module*.rpm`<br>
-`> yum localinstall HIRS_Provisioner_TPM_1_2*.rpm`
+`> yum install tpm_module*.rpm`<br>
+`> yum install HIRS_Provisioner_TPM_1_2*.rpm`
 
 >**NOTE**: Before installing the Provisioner on a device with a 2.0 TPM, it is important to know which version of `tpm2-tools` you have installed: 1.1.0 or 3.0.1. Each version requires its own process to manage access to the TPM. 1.1.0 uses a process called `resourcemgr`; 3.0.1 uses a process called `tpm2-abrmd`, which must be running as the `tss` user. If neither or both are running, or if the wrong one is running, provisioning will fail because communication with the TPM will fail. You can test for these processes running by using the commands `ps aux | grep resourcemgr` and `ps aux | grep abrmd`, respectively.
 
 For TPM 2.0 devices only 1 RPM is needed:<br>
-`> yum localinstall HIRS_Provisioner_TPM_2_0*.rpm`
+`> yum install HIRS_Provisioner_TPM_2_0*.rpm`
 
 ### Provisioner Setup
 

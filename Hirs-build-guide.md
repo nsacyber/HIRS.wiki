@@ -39,13 +39,13 @@ The following commands have been provided to quickly install the necessary devel
 ##### Debian
 
 ```
-sudo apt-get install openjdk-8-jdk protobuf-compiler build-essential devscripts lintian debhelper cmake make git g++ doxygen graphviz cppcheck liblog4cplus-dev libssl-dev libprotobuf-dev libre2-dev libsapi-dev trousers libtspi-dev
+sudo apt-get install openjdk-8-jdk protobuf-compiler build-essential devscripts lintian debhelper cmake make git g++ doxygen graphviz cppcheck liblog4cplus-dev libssl-dev libcurl4-openssl-dev libprotobuf-dev libre2-dev libsapi-dev trousers libtspi-dev
 ```
 
 ##### RHEL
 
 ```
-sudo yum install java-1.8.0-openjdk-devel protobuf-compiler rpm-build epel-release cmake make git gcc-c++ doxygen graphviz cppcheck python libssh2-devel openssl log4cplus-devel protobuf-devel re2-devel tpm2-tss-devel trousers-devel
+sudo yum install java-1.8.0-openjdk-devel protobuf-compiler rpm-build epel-release cmake make git gcc-c++ doxygen graphviz cppcheck python libssh2-devel openssl libcurl-devel log4cplus-devel protobuf-devel re2-devel tpm2-tss-devel trousers-devel
 ```
 
 ### Building
@@ -203,13 +203,13 @@ The following commands have been provided to quickly install the necessary devel
 ##### Debian
 
 ```
-sudo apt-get install cmake make git g++ doxygen graphviz protobuf-compiler cppcheck liblog4cplus-dev libssl-dev libprotobuf-dev libre2-dev libsapi-dev
+sudo apt-get install cmake make git g++ doxygen graphviz protobuf-compiler cppcheck liblog4cplus-dev libssl-dev libcurl4-openssl-dev libprotobuf-dev libre2-dev libsapi-dev
 ```
 
 ##### RHEL
 
 ```
-sudo yum install epel-release cmake make git gcc-c++ doxygen graphviz protobuf-compiler cppcheck python libssh2-devel openssl log4cplus-devel protobuf-devel re2-devel tpm2-tss-devel
+sudo yum install epel-release cmake make git gcc-c++ doxygen graphviz protobuf-compiler cppcheck python libssh2-devel openssl libcurl-devel log4cplus-devel protobuf-devel re2-devel tpm2-tss-devel
 ```
 
 #### Note on C++ Version

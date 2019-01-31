@@ -185,6 +185,7 @@ The [CMake](https://cmake.org/) cross-platform development tool suite is used to
 
 * SSH2
 * OpenSSL
+* cURL
 * Log4CPlus
 * Protobuf
 * RE2

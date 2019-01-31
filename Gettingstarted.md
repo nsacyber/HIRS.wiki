@@ -4,7 +4,7 @@
    1. [Install a HIRS Server](https://github.com/nsacyber/HIRS/wiki/installation_notes#installing-the-aca) 
    1. Enable your client device's TPM in its BIOS (typically defaults to disabled)
    1. [Install the HIRS provisioner](https://github.com/nsacyber/HIRS/wiki/installation_notes#installing-the-provisioner) on a TPM-enabled device
-   1. [Install the PACCOR utility](https://github.com/nsacyber/HIRS/wiki/installation_notes#install-paccor) on a TPM-enabled device.
+   1. [Install the PACCOR utility](https://github.com/nsacyber/HIRS/wiki/installation_notes#installing-paccor) on a TPM-enabled device.
    1. [Test the HIRS Client/Server setup](#test-the-hirs-client_server-setup)
 1. Configure the Attestation CA to perform Endorsement Credential Validation
    1. Determine the TPM Manufacturer using the [ACA Portal](#using-the-aca-portal) or the [command line utilities](#using-the-command-line). 

@@ -42,10 +42,12 @@ The following commands have been provided to quickly install the necessary devel
 sudo apt-get install openjdk-8-jdk protobuf-compiler build-essential devscripts lintian debhelper cmake make git g++ doxygen graphviz cppcheck liblog4cplus-dev libssl-dev libcurl4-openssl-dev libprotobuf-dev libre2-dev libsapi-dev trousers libtspi-dev
 ```
 
+**IMPORTANT:** In addition to the above, both tpm2-tss and tpm2-abrmd will need to be built from source in Debian-based environments to build the TPM 2.0 Provisioner. Please see [Building/Installing TPM2-TSS and TPM2-Tools From Source](custom_TPM2SoftwareStack#buildinginstalling-tpm2-tss-and-tpm2-tools-from-source) for more details.
+
 ##### RHEL
 
 ```
-sudo yum install java-1.8.0-openjdk-devel protobuf-compiler rpm-build epel-release cmake make git gcc-c++ doxygen graphviz cppcheck python libssh2-devel openssl libcurl-devel log4cplus-devel protobuf-devel re2-devel tpm2-tss-devel trousers-devel
+sudo yum install java-1.8.0-openjdk-devel protobuf-compiler rpm-build epel-release cmake make git gcc-c++ doxygen graphviz cppcheck python libssh2-devel openssl libcurl-devel log4cplus-devel protobuf-devel re2-devel tpm2-tss-devel tpm2-abrmd-devel trousers-devel
 ```
 
 ### Building
@@ -190,6 +192,7 @@ The [CMake](https://cmake.org/) cross-platform development tool suite is used to
 * Protobuf
 * RE2
 * Tpm2-Tss
+* Tpm2-Abrmd
 
 In addition to the above libraries, there are several other dependencies managed by CMake, such that an active Internet connection is required to do a complete, clean build of the sub-project.
 
@@ -207,10 +210,12 @@ The following commands have been provided to quickly install the necessary devel
 sudo apt-get install cmake make git g++ doxygen graphviz protobuf-compiler cppcheck liblog4cplus-dev libssl-dev libcurl4-openssl-dev libprotobuf-dev libre2-dev libsapi-dev
 ```
 
+**IMPORTANT:** In addition to the above, both tpm2-tss and tpm2-abrmd will need to be built from source in Debian-based environments to build the TPM 2.0 Provisioner. Please see [Building/Installing TPM2-TSS and TPM2-Tools From Source](custom_TPM2SoftwareStack#buildinginstalling-tpm2-tss-and-tpm2-tools-from-source) for more details.
+
 ##### RHEL
 
 ```
-sudo yum install epel-release cmake make git gcc-c++ doxygen graphviz protobuf-compiler cppcheck python libssh2-devel openssl libcurl-devel log4cplus-devel protobuf-devel re2-devel tpm2-tss-devel
+sudo yum install epel-release cmake make git gcc-c++ doxygen graphviz protobuf-compiler cppcheck python libssh2-devel openssl libcurl-devel log4cplus-devel protobuf-devel re2-devel tpm2-tss-devel tpm2-abrmd-devel
 ```
 
 #### Note on C++ Version

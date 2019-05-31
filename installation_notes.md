@@ -32,11 +32,9 @@ Confirm that the target environments for both the ACA and the Provisioner (which
         1. [tpm_module](#installing-the-provisioner)
         1. [PACCOR](#installing-paccor)
 ```
-> sudo yum install java-1.8.0-openjdk wget util-linux chkconfig sed initscripts coreutils dmidecode trousers tpm-tools 
+> sudo yum install java-1.8.0 wget util-linux chkconfig sed initscripts coreutils dmidecode trousers tpm-tools 
 ```
   6. To perform TPM 2.0 provisioning (Centos 7 latest version unless otherwise noted):
-        1. Java 1.8 (latest version)
-        1. gcc
         1. tpm2-tss
         1. tpm2-tools (1.1 or 3.0.1)
         1. log4cplus (requires epel-release)
@@ -47,7 +45,7 @@ Confirm that the target environments for both the ACA and the Provisioner (which
         1. [PACCOR](#installing-paccor)
 ```
 > sudo yum install epel-release
-> sudo yum install java-1.8.0-openjdk gcc log4cplus protobuf re2 tpm2-tss tpm2-tools libcurl procps-ng
+> sudo yum install log4cplus protobuf re2 tpm2-tss tpm2-tools libcurl procps-ng
 ```
    7. Dependencies for the HIRS Attestation CA include:
         1. Java 1.8 (latest version)

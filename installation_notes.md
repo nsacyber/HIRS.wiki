@@ -29,12 +29,10 @@ Confirm that the target environments for both the ACA and the Provisioner (which
 
   1. Dependencies for the HIRS-Provisioner using TPM 1.2 provisioning (Centos 6 or Centos 7) include:
         1. Java 1.8 (latest version)
-        1. gcc
-        1. TrouSerS
-        1. tpm-tools
+        1. [tpm_module](#installing-the-provisioner)
         1. [PACCOR](#installing-paccor)
 ```
-> sudo yum install java-1.8.0-openjdk gcc wget util-linux chkconfig sed initscripts coreutils dmidecode trousers tpm-tools 
+> sudo yum install java-1.8.0-openjdk wget util-linux chkconfig sed initscripts coreutils dmidecode trousers tpm-tools 
 ```
   6. To perform TPM 2.0 provisioning (Centos 7 latest version unless otherwise noted):
         1. Java 1.8 (latest version)

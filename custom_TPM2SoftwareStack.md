@@ -56,7 +56,9 @@ sudo yum install autoconf autoconf-archive automake libtool pkgconfig m4 gcc-c++
 
 ## Building/Installing TPM2-TSS and TPM2-Tools From Source
 
-This is the most critical portion of this walkthrough and should be followed as closely as possible. The HIRS TPM 2.0 Provisioner relies on the [tpm2-tss](https://github.com/tpm2-software/tpm2-tss) library and [tpm2-tools](https://github.com/tpm2-software/tpm2-tools) toolkit to function properly. Both of these dependencies have undergone numerous revisions and updates and not all of them could be vetted, much less supported. That being said, the most important thing to note is that, as of the time of this writing, the TPM 2.0 Provisioner is known to handle **tpm2-tools Version 3.X.X**.
+This is the most critical portion of this walkthrough and should be followed as closely as possible. Please make sure the installation environment is setup per the [previous section](#environment-setup) before attempting any building/installation.
+
+The HIRS TPM 2.0 Provisioner relies on the [tpm2-tss](https://github.com/tpm2-software/tpm2-tss) library and [tpm2-tools](https://github.com/tpm2-software/tpm2-tools) toolkit to function properly. Both of these dependencies have undergone numerous revisions and updates and not all of them could be vetted, much less supported. That being said, the most important thing to note is that, as of the time of this writing, the TPM 2.0 Provisioner is known to handle **tpm2-tools Version 3.X.X**.
 
 It is highly recommended, that any custom installation restrict themselves to the aforementioned Major Version coupled with compatible supporting versions of tpm2-tss and [tpm2-abrmd](https://github.com/tpm2-software/tpm2-abrmd). For a quick reference, please consult the [dependency versioning chart](https://github.com/tpm2-software/tpm2-tools/blob/master/INSTALL.md#tpm2-tools-sapi-and-abrmd-dependency-version-chart) for these libraries.
 

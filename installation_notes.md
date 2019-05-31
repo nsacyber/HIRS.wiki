@@ -37,6 +37,7 @@ Confirm that the target environments for both the ACA and the Provisioner (which
   6. To perform TPM 2.0 provisioning (Centos 7 latest version unless otherwise noted):
         1. tpm2-tss
         1. tpm2-tools (1.1 or 3.0.1)
+        1. tpm2-abrmd (if tpm2-tools >= 3.0.1)
         1. log4cplus (requires epel-release)
         1. protobuf
         1. re2 (requires epel-release)
@@ -47,6 +48,8 @@ Confirm that the target environments for both the ACA and the Provisioner (which
 > sudo yum install epel-release
 > sudo yum install log4cplus protobuf re2 tpm2-tss tpm2-tools libcurl procps-ng
 ```
+(**IMPORTANT**: The tpm2-abrmd dependency may be installed with `sudo yum install tpm2-abrmd`. If difficulties are had with the default version provided by the CentOS base package repository, then please consult our guide on installing other versions from source, [here](custom_TPM2SoftwareStack#buildinginstalling-tpm2-tss-and-tpm2-tools-from-source).)
+
    7. Dependencies for the HIRS Attestation CA include:
         1. Java 1.8 (latest version)
         1. Tomcat (latest version)
@@ -108,10 +111,10 @@ For TPM 1.2 devices perform the following <br>
 `> yum install tpm_module*.rpm`<br>
 `> yum install HIRS_Provisioner_TPM_1_2*.rpm`
 
->**NOTE**: Before installing the Provisioner on a device with a 2.0 TPM, it is important to know which version of `tpm2-tools` you have installed: 1.1.0 or 3.0.1. Each version requires its own process to manage access to the TPM. 1.1.0 uses a process called `resourcemgr`; 3.0.1 uses a process called `tpm2-abrmd`, which must be running as the `tss` user. If neither or both are running, or if the wrong one is running, provisioning will fail because communication with the TPM will fail. You can test for these processes running by using the commands `ps aux | grep resourcemgr` and `ps aux | grep abrmd`, respectively.
-
 For TPM 2.0 devices only 1 RPM is needed:<br>
 `> yum install HIRS_Provisioner_TPM_2_0*.rpm`
+
+(**IMPORTANT**: Before installing the Provisioner on a device with a 2.0 TPM, it is important to know which version of `tpm2-tools` you have installed: 1.1.0 or 3.0.1. Each version requires its own process to manage access to the TPM. 1.1.0 uses a process called `resourcemgr`; 3.0.1 uses a process called `tpm2-abrmd`, which must be running as the `tss` user. If neither or both are running, or if the wrong one is running, provisioning will fail because communication with the TPM will fail. You can test for these processes running by using the commands `ps aux | grep resourcemgr` and `ps aux | grep abrmd`, respectively.)
 
 ### Provisioner Setup
 

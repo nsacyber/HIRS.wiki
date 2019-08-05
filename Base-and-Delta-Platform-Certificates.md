@@ -19,4 +19,4 @@ ACA Rules for processing Platform Certificate Chains:
 3. Selecting the icon will bring up the Platform Certificate page for that specific Base or Delta Platform Certificate. There are several changes to the Platform Certificate page:
 a. A new has been added to show the Base/Delta Platform Certificate designation:
 b. A new row has been added to show the number of Platform Certificates in the Platform Certificate chain. Each certificate number has a hyperlink to the corresponding platform certificate:
-c. The information being displayed for each component reflects changes to the componentIdentifier field I the specification. Specifically The top boarder now holds the Component class information (CPU in this example). For Delta Platform Certificates the Status field is also displayed:
+c. The information being displayed for each component reflects changes to the componentIdentifier field within the specification. Specifically The top border now holds the Component class information (CPU in this example). For Delta Platform Certificates the Status field is also displayed:

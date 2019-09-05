@@ -15,8 +15,21 @@ ACA Rules for processing Platform Certificate Chains:
 ### ACA Portal changes made to accommodate Base and Delta Certificates:
 
 1. The Platform Attribute Column has been removed from the Validation Report page to accommodate multiple Platform Certificates with the Platform Certificate Chain. One icon will be shown for each platform Certificate processed.
+![Validation Report with Delta Certs](https://github.com/nsacyber/HIRS/blob/master/images/ACA_VaidationReport_w_DeltaCerts.jpg)
 2. When a Platform Certificate validation occurs each platform certificate that had a verification failure will show a failure icon. The tool tip that occurs when the icon is highlighted will show the specific error with that certificate.
+![Validation Report with Delta Certificates that fail validation](https://github.com/nsacyber/HIRS/blob/master/images/ACA_VaidationReport_w_DeltaCerts_Failed.jpg)
 3. Selecting the icon will bring up the Platform Certificate page for that specific Base or Delta Platform Certificate. There are several changes to the Platform Certificate page:
-a. A new has been added to show the Base/Delta Platform Certificate designation:
+a. A new column has been added to show the Base/Delta Platform Certificate designation:
+![New Delta Column](https://github.com/nsacyber/HIRS/blob/master/images/Delta_Column.jpg)
+
 b. A new row has been added to show the number of Platform Certificates in the Platform Certificate chain. Each certificate number has a hyperlink to the corresponding platform certificate:
-c. The information being displayed for each component reflects changes to the componentIdentifier field within the specification. Specifically The top border now holds the Component class information (CPU in this example). For Delta Platform Certificates the Status field is also displayed:
+
+![Platform Chain](https://github.com/nsacyber/HIRS/blob/master/images/Paltform_Chain.jpg)
+
+c. The information being displayed for each component reflects changes to the componentIdentifier field within the specification. Specifically The top border now holds the Component class information (CPU in this example).
+
+![ComponentIdentifier - CPU](https://github.com/nsacyber/HIRS/blob/master/images/ComponentIdentifier-CPU.jpg)
+
+ For Delta Platform Certificates the Status field is also displayed:
+
+![Component Identifier Status](https://github.com/nsacyber/HIRS/blob/master/images/ComponentIdentifier-Status.jpg)

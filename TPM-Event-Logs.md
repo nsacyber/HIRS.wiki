@@ -49,4 +49,4 @@ Windows 10 MAY(depending upon specific version and group policy) store of the bi
 Microsoft maintains [TCGTools](https://github.com/mattifestation/TCGLogTools) on Github. It is a powershell script which can be used to used to produce json or xml formatted logs from the binary log held in the ACPI memory.   
 
 ### tcg_eventlog_tool
-To inspect the contents of a binary event log, a Linux command line tool named **"elt"** (event log tool) has been created to parse and print human readable output. For details refer to the tcg_eventlog_tool README.md 
+To inspect the contents of a binary event log, a Linux command line tool named **"elt"** (event log tool) has been created to parse and print human readable output. For details refer to the [tcg_eventlog_tool README.md](https://github.com/nsacyber/HIRS/blob/master/tools/tcg_eventlog_tool/README.md) 

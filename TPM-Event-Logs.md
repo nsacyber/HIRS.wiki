@@ -40,7 +40,7 @@ You will need a Linux kernel of 4.18 or higher to see the log for TPM2.0. The hi
 ```
 /sys/kernel/security/tpm0/binary_bios_measurements
 ```
-This is a binary log so you will need a tool to see the contents (see tcglp below).
+This is a binary log so you will need a tool to see the contents (see the tcg_eventlog_tool below).
 
 ### Microsoft
 Windows 10 MAY(depending upon specific version and group policy) store of the binary form of the event log in C:\Windows\Logs\MeasuredBoot\ with a numeric name and a .log extension. Microsoft also provides the [Tbsi_Get_TCG_Log](https://docs.microsoft.com/en-us/windows/win32/api/tbs/nf-tbs-tbsi_get_tcg_log) function to retrieve the log from the ACPI table. The log files can be found in the following paths depending upon how Windows Policy is configured.

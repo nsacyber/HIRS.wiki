@@ -21,8 +21,8 @@ Where:
 ## What's the purpose of the TPM Event log and what role does it play in device attestation and provisioning
 
 1. For provisioning, the TCG Event Log is one of the Support RIM file options for PC Client systems. This means that the Base RIM (SWID tag) file will have a hash of it in its payload for verification purposes.
-   a. The digest values found within the logs can be used to calculate the expected values in the TPM Quote.
-   b. The events in the RIM can be used to compare against the log provided by the client to detail which event caused the miscompare.
+   1. The digest values found within the logs can be used to calculate the expected values in the TPM Quote.
+   1. The events in the RIM can be used to compare against the log provided by the client to detail which event caused the miscompare.
     
 ## Why don't I see the Event Log on my device?
 The Event Log get written to [ACPI](https://uefi.org/sites/default/files/resources/ACPI_6_3_final_Jan30.pdf) memory by the Firmware as specified by the [TCG ACPI Specification section 7.3](https://trustedcomputinggroup.org/wp-content/uploads/TCG_ACPIGeneralSpecification_1-10_0-37-Published.pdf#page=16) . The Operating system may copy and or alter the event log if it decides to write it to the file system. The Event logs, in theory, have the same information in the same format. Preliminary tests seem to support the idea that the log format doesn't alter between windows and linux.  

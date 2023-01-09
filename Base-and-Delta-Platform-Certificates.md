@@ -1,4 +1,4 @@
-The Platform Certificate provides the foundation for binding the identity of the platform to the TPM and the Trusted Building Block of the platform. [Version 1.1 of the Platform Certificate Specification](https://trustedcomputinggroup.org/wp-content/uploads/IWG_Platform_Certificate_Profile_v1p1_r15_pubrev.pdf) introduced the concept of the Base and Delta Certificates:
+The Platform Certificate provides the foundation for binding the identity of the platform to the TPM and the Trusted Building Block of the platform. [The TCG Platform Certificate Profile](https://trustedcomputinggroup.org/resource/tcg-platform-certificate-profile/) introduced the concept of the Base and Delta Certificates:
 * A **Base Platform Certificate** is the original Platform Certificate issued by the Platform Manufacturer.
 * A  **Delta  Platform  Certificate**  attests  to  specific  changes  made  to  the  platform  that are not reflected in the original Platform Certificate. A system integrator or value added retailer (VAR) can make modifications to a platform by issuing a Delta Platform Certificate. 
 

@@ -2,18 +2,20 @@
 
 This guide is designed to provide a developer with the information and resources needed to build the HIRS Attestation Certificate Authority (ACA) Server, Trusted Platform Module (TPM) v2.0 Client Provisioners, and the TPM_Module command line tool. In particular, it will cover development environment setup, general instructions for building and packaging the ACA and Provisioners.
 
+This convenience section has been provided to quickly get new developers and their environments setup in the minimal amount of time possible after cloning the HIRS project. Other sections go into more detail regarding the respective sub-projects, and it is highly encouraged that the reader glance through them as well to learn more about the tools and libraries used.
+
 ## Table of Contents
 
-* [Quick-Start Complete Build](#quick-start-complete-build)
+* [HIRS ACA](#quick-start-complete-build)
     * [Using the ACA Docker image](#using-the-aca-docker-image)
+    * [Building the HIRS ACA from source](building-the-HIRS-ACA-from-source)
     * [Dependency Install Commands](#dependency-install-commands)
     * [Building](#building-the-HIRS-ACA-from-source)
     * [Packaging](#packaging)
     * [Installing Packages](#installing)
+* [HIRS TPM v2.0 Provisioner.NET](hirs-tpm-v2.0-provisioner.net)
 
-## Quick-Start Complete Build
-
-This convenience section has been provided to quickly get new developers and their environments setup in the minimal amount of time possible after cloning the HIRS project. Other sections go into more detail regarding the respective sub-projects, and it is highly encouraged that the reader glance through them as well to learn more about the tools and libraries used.
+## HIRS ACA
 
 ### Using the ACA Docker image
 
@@ -64,25 +66,6 @@ The [Gradle Build Tool](https://gradle.org/) is used to generate platform-depend
 
 Due to the nature of Java build tools, Gradle manages all of the dependencies and sub-dependencies needed to build the various Java-based HIRS sub-projects. When a build is performed, it will attempt to check the local Maven package repository. If the packages can't be found there, then it will attempt to reach out to the [central Maven package repo](https://repo.maven.apache.org/maven2/) and/or any other configured package repositories.
 
-If additional repositories are required, then an update needs to be made to the root HIRS `build.gradle` file. Locate the `repositories` script block and add any new repositories as allowed by the [Gradle RepositoryHandler](https://docs.gradle.org/current/dsl/org.gradle.api.artifacts.dsl.RepositoryHandler.html).
-
-To Build the HIRS project:
-
-1. Navigate to the root of the entire HIRS project.
-2. Run the following command:
-```
-./gradlew clean build
-```
-This will automatically download the desired version of Gradle and pull all of the necessary Java dependencies that weren't installed in the previous section on [Development Environment Setup](#development-environment-setup).
-
-The build command , if successful, will place jar files under the build/libs folder.
-
-### Building
-
-Please ensure the dependencies referenced in the previous [section](#development-environment-setup) are installed before attempting to build.
-
-Two procedures for building with Gradle are described below.
-
 #### Building with the IntelliJ IDE
 
 (**NOTE:** This assumes Gradle to be installed as a plugin in the local IntelliJ installation.)
@@ -92,13 +75,16 @@ Two procedures for building with Gradle are described below.
 
 #### Building on the CLI with Gradle Wrapper
 
-Only a few Gradle commands are necessary for building HIRS and its sub-projects. As mentioned in the previous section on [Gradle](#gradle), a Gradle Wrapper is provided and should be preferred when building the project. It's easily spotted as the `gradlew` and `gradlew.bat` files. The following commands use the wrapper. They can be used with Gradle directly, but this is discouraged.
+Only a few Gradle commands are necessary for building HIRS and its sub-projects. As mentioned in the previous section on [Gradle](#gradle), a Gradle Wrapper is provided and sHIRS TPM v2.0 Provisioner.NEThould be preferred when building the project. It's easily spotted as the `gradlew` and `gradlew.bat` files. The following commands use the wrapper. They can be used with Gradle directly, but this is discouraged.
 
 1. Navigate to the root of the HIRS project directory.
 2. Run the following command to build and test the ACA and TPM v1.2 Provisioner sub-projects:
 ```
-./gradlew :clean :build
+./gradlew clean build
 ```
+This will automatically download the desired version of Gradle and pull all of the necessary Java dependencies that weren't installed in the previous section on [Development Environment Setup](#development-environment-setup).
+
+The build command , if successful, will place jar files under the build/libs folder.\
 
 #### Building on the CLI with Gradle
 
@@ -109,27 +95,6 @@ Only a few Gradle commands are necessary for building HIRS and its sub-projects.
 ```
 gradle clean build
 ```
-### Packaging
-
-No sub-project specific packaging has been provided for the ACA or TPM v1.2 Provisioner. Please refer to the section on [General HIRS Packaging](#general-hirs-packaging) for more details.
-
-## HIRS TPM v2.0 Provisioner.NET
-
-Refer to the [HIRS .NET Provisioner Readme_2.2.pdf](https://github.com/nsacyber/HIRS/blob/master/HIRS_AttestationCAPortal/src/main/webapp/docs/HIRS%20.NET%20Provisioner%20Readme_2.2.pdf) for details on building and installing and configuring the HIRS_Porvisoner.Net application.
-
-
-### Building
-
-Please ensure the dependencies referenced in the previous [section](#development-environment-setup-1) are installed before attempting to build.
-
-#### Building with Gradle Wrapper
-
-1. Navigate to the root of the entire HIRS project.
-2. Run the following command:
-```
-./gradlew clean build
-```
-
 ### Packaging
 #### Linux
 ##### RHEL
@@ -158,4 +123,6 @@ To install the ACA on a Ubuntu Linux download the latest rpm from the [release p
 ```
 sudo apt-get install ./HIRS_AttestationCA*.deb
 ```
+## HIRS TPM v2.0 Provisioner.NET
 
+Refer to the [HIRS .NET Provisioner Readme_2.2.pdf](https://github.com/nsacyber/HIRS/blob/master/HIRS_AttestationCAPortal/src/main/webapp/docs/HIRS%20.NET%20Provisioner%20Readme_2.2.pdf) for details on building and installing and configuring the HIRS_Porvisoner.Net application.

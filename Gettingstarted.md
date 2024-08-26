@@ -1,5 +1,5 @@
 # HIRS ACA Getting Started Guide
-or Centos 7.4 or Newer
+
 1. Setup the Attestation CA and Client (refers to the [Installation Notes](https://github.com/nsacyber/HIRS/wiki/installation_notes) page)
    1. [Install a HIRS Server](https://github.com/nsacyber/HIRS/wiki/installation_notes#installing-the-aca) 
    1. Enable your client device's TPM in its BIOS (typically defaults to disabled)

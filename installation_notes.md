@@ -121,6 +121,7 @@ Note that there may be delay after installing the ACA RPM as it starts up for th
 On Linux: To kick off a provision on the client, open a terminal and run the command
 
 sudo tpm_aca_provision
+
 On Windows: Open a powershell terminal as an administrator and enter the command
 
 tpm_aca_provision

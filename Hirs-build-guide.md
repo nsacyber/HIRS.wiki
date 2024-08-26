@@ -7,7 +7,7 @@ This guide is designed to provide a developer with the information and resources
 * [Quick-Start Complete Build](#quick-start-complete-build)
     * [Using the ACA Docker image](#using-the-aca-docker-image)
     * [Dependency Install Commands](#dependency-install-commands)
-    * [Building](#building)
+    * [Building](#building-the-HIRS-ACA-from-source)
     * [Packaging](#packaging)
     * [Installing Packages](#installing)
 
@@ -36,88 +36,46 @@ Use the following URL for viewing the ACA Portal
 ```
 https:localhost:8443/
 ```
+### Building the HIRS ACA from source
+Obtain a copy of the HIRS source code (Clone the HIRS project):
+```
+git clone https://github.com/nsacyber/HIRS.git
+```
+Navigate to the HIRS project folder.
 
 #### Dependency Install Commands
 
 The following commands have been provided to quickly install the necessary developer dependencies for known supported environments.
 
-##### Debian
+#### Debian
 
 ```
 sudo apt-get install openjdk-17-jdk git 
 ```
 
-##### RHEL
+#### RHEL
 
 ```
 sudo yum install java-1.17.0-openjdk-devel git
 ```
 
-### Building
-
-For this quick-start guide, the preferred method for building will be described. For additional options in building the project, please read the section corresponding to the sub-project of interest.
-
 #### Building with Gradle Wrapper
-
-1. Clone the HIRS project:
-```
-git clone 
-```
-1. Navigate to the root of the entire HIRS project.
-2. Run the following command:
-```
-./gradlew clean build
-```
-
-This will automatically download the desired version of Gradle and pull all of the necessary Java dependencies that weren't installed in the previous section on [Development Environment Setup](#development-environment-setup).
-
-### Packaging
-
-Please refer to the section on [General HIRS Packaging](#general-hirs-packaging) for more details.
-
-## HIRS ACA
-
-Most of the HIRS project is written in Java and is built using the Gradle build tool. Each of the sub-projects can be built individually using simple Gradle commands. 
-
-(**NOTE:** These projects are also referred to as `HIRS_AttestationCA` and `HIRS_Provisioner.NET`, respectively.)
-
-### Development Environment Setup
-
-A number of tools should be installed before attempting to build any of the Java-based HIRS sub-projects. Specific instruction is provided regarding Gradle as it pertains to this project.
-
-#### Gradle
-
 The [Gradle Build Tool](https://gradle.org/) is used to generate platform-dependent build files, run tests, and manage deployment packaging. In particular, the HIRS project relies on the Gradle Wrapper to maintain consistent versioning for Gradle across all developers. Presently, the target Gradle version is 8.10, and it is expected that any updates to Gradle files be checked against the Wrapper or, at the very least, the 8.10 version of Gradle to ensure that no change in minimum Gradle version has occurred.
-
-#### Other Tools
-
-* JDK Version 17+
-
-#### Libraries
 
 Due to the nature of Java build tools, Gradle manages all of the dependencies and sub-dependencies needed to build the various Java-based HIRS sub-projects. When a build is performed, it will attempt to check the local Maven package repository. If the packages can't be found there, then it will attempt to reach out to the [central Maven package repo](https://repo.maven.apache.org/maven2/) and/or any other configured package repositories.
 
 If additional repositories are required, then an update needs to be made to the root HIRS `build.gradle` file. Locate the `repositories` script block and add any new repositories as allowed by the [Gradle RepositoryHandler](https://docs.gradle.org/current/dsl/org.gradle.api.artifacts.dsl.RepositoryHandler.html).
 
-#### Dependency Install Commands
+To Build the HIRS project:
 
-The following commands have been provided to quickly install the necessary developer dependencies for known supported environments.
-
-##### Debian
-
+1. Navigate to the root of the entire HIRS project.
+2. Run the following command:
 ```
-sudo apt-get install openjdk-17-jdk wget dotnet-sdk-6.0 git
+./gradlew clean build
 ```
+This will automatically download the desired version of Gradle and pull all of the necessary Java dependencies that weren't installed in the previous section on [Development Environment Setup](#development-environment-setup).
 
-##### RHEL
-
-```
-sudo yum install java-1.17.0-openjdk-devel wget dotnet-sdk-6.0 git
-```
-
-#### Note on JDK Version
-
-This project makes use of Java 17 coding conventions/features, so any version of Java prior to version 17 is unsupported.
+The build command , if successful, will place jar files under the build/libs folder.
 
 ### Building
 
@@ -147,9 +105,9 @@ Only a few Gradle commands are necessary for building HIRS and its sub-projects.
 (**IMPORTANT:** Please prefer using the provided [Gradle Wrapper](#building-on-the-cli-with-gradle-wrapper) in all cases. The only instance where direct use of Gradle is advised is when the target system does NOT have internet access to download the Gradle Wrapper's specified version of 2.10.)
 
 1. Navigate to the root of the HIRS project directory.
-2. Run the following command to build and test the ACA and TPM v1.2 Provisioner sub-projects:
+2. Run the following command to build and test the ACA:
 ```
-gradle :HIRS_AttestationCA:clean :HIRS_AttestationCA:build
+gradle clean build
 ```
 ### Packaging
 

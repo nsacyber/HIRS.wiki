@@ -8,7 +8,7 @@ This convenience section has been provided to quickly get new developers and the
 
 * [HIRS ACA](#quick-start-complete-build)
     * [Using the ACA Docker Image](#using-the-aca-docker-image)
-    * [Building the HIRS ACA from Source](building-the-HIRS-ACA-from-source)
+    * [Building the HIRS ACA from Source](#building-the-HIRS-ACA-from-source)
     * [Dependency Install Commands](#dependency-install-commands)
     * [Building](#building-the-HIRS-ACA-from-source)
     * [Packaging](#packaging)
@@ -34,7 +34,7 @@ To pull updated aca images:
 ```
 docker pull ghcr.io/nsacyber/hirs/aca:latest
 ```
-Use the following URL for viewing the ACA Portal
+Use the following URL for viewing the ACA Portal:
 ```
 https:localhost:8443/
 ```

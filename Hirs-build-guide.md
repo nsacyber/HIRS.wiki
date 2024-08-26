@@ -115,16 +115,4 @@ gradle clean build
 
 ## Installing
 
-### RHEL
-To install the ACA on a Redhat or Rocky Linux download the latest rpm from the [release page](https://github.com/nsacyber/HIRS/releases) then run the command
-```
-sudo dnf install HIRS_AttestationCA*.rpm
-```
-### Debian
-To install the ACA on a Ubuntu Linux download the latest rpm from the [release page](https://github.com/nsacyber/HIRS/releases) then run the command
-```
-sudo apt-get install ./HIRS_AttestationCA*.deb
-```
-## HIRS TPM v2.0 Provisioner.NET
-
-Refer to the [HIRS .NET Provisioner Readme_2.2.pdf](https://github.com/nsacyber/HIRS/blob/master/HIRS_AttestationCAPortal/src/main/webapp/docs/HIRS%20.NET%20Provisioner%20Readme_2.2.pdf) for details on building, installing and configuring the HIRS_Porvisoner.Net application.
+Please refer to the [HIRS Installation Notes](https://github.com/nsacyber/HIRS/wiki/installation_notes) for details on installing the HIRS ACA and HIRS_Provisoner.NET.

@@ -1,14 +1,14 @@
 # HIRS Build Guide
 
-This guide is designed to provide a developer with the information and resources needed to build the HIRS Attestation Certificate Authority (ACA) Server, Trusted Platform Module (TPM) v2.0 Client Provisioners, and the TPM_Module command line tool. In particular, it will cover development environment setup, general instructions for building and packaging the ACA and Provisioners.
+This guide is designed to provide a developer with the information and resources needed to build the HIRS Attestation Certificate Authority (ACA) Server, Trusted Platform Module (TPM) v2.0 Client Provisioners, and the TPM_Module command line tool. In particular, it will cover development environment setup and general instructions for building and packaging the ACA and Provisioner.
 
-This convenience section has been provided to quickly get new developers and their environments setup in the minimal amount of time possible after cloning the HIRS project. Other sections go into more detail regarding the respective sub-projects, and it is highly encouraged that the reader glance through them as well to learn more about the tools and libraries used.
+This convenience section has been provided to quickly get new developers and their environments set up in the minimal amount of time possible after cloning the HIRS project. Other sections go into more detail regarding the respective sub-projects, and it is highly encouraged that the reader glance through them as well to learn more about the tools and libraries used.
 
 ## Table of Contents
 
 * [HIRS ACA](#quick-start-complete-build)
-    * [Using the ACA Docker image](#using-the-aca-docker-image)
-    * [Building the HIRS ACA from source](building-the-HIRS-ACA-from-source)
+    * [Using the ACA Docker Image](#using-the-aca-docker-image)
+    * [Building the HIRS ACA from Source](building-the-HIRS-ACA-from-source)
     * [Dependency Install Commands](#dependency-install-commands)
     * [Building](#building-the-HIRS-ACA-from-source)
     * [Packaging](#packaging)
@@ -17,9 +17,9 @@ This convenience section has been provided to quickly get new developers and the
 
 ## HIRS ACA
 
-### Using the ACA Docker image
+### Using the ACA Docker Image
 
-An ACA Docker image is now automatically created for each release. This is the preferred way to run/test and ACA. See the [packages page](https://github.com/orgs/nsacyber/packages?repo_name=HIRS) for a complete list published ACA docker images. 
+An ACA Docker image is now automatically created for each release. This is the preferred way to run/test an ACA. See the [packages page](https://github.com/orgs/nsacyber/packages?repo_name=HIRS) for a complete list of published ACA docker images. 
 
 To download and run the ACA image (can take several minutes): 
 ```
@@ -38,7 +38,7 @@ Use the following URL for viewing the ACA Portal
 ```
 https:localhost:8443/
 ```
-### Building the HIRS ACA from source
+### Building the HIRS ACA from Source
 Obtain a copy of the HIRS source code (Clone the HIRS project):
 ```
 git clone https://github.com/nsacyber/HIRS.git
@@ -125,4 +125,4 @@ sudo apt-get install ./HIRS_AttestationCA*.deb
 ```
 ## HIRS TPM v2.0 Provisioner.NET
 
-Refer to the [HIRS .NET Provisioner Readme_2.2.pdf](https://github.com/nsacyber/HIRS/blob/master/HIRS_AttestationCAPortal/src/main/webapp/docs/HIRS%20.NET%20Provisioner%20Readme_2.2.pdf) for details on building and installing and configuring the HIRS_Porvisoner.Net application.
+Refer to the [HIRS .NET Provisioner Readme_2.2.pdf](https://github.com/nsacyber/HIRS/blob/master/HIRS_AttestationCAPortal/src/main/webapp/docs/HIRS%20.NET%20Provisioner%20Readme_2.2.pdf) for details on building, installing and configuring the HIRS_Porvisoner.Net application.

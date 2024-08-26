@@ -49,7 +49,7 @@ Even though the Endorsement Credential was not required by the ACA during provis
 
 Identify the Client’s TPM manufacturer and obtain a copy of the TPM Manufacturers Trust Chain (one or more x.509 certificates used to validate Endorsement Credentials).
 
-1. Determine if the device is a TPM 1.2 or TPM2.0 (should be listed of the devices spec sheet).<br>
+1. Determine the manufacturer of the TPM.<br>
 ```
 > tpm2_getcap properties-fixed
 ```

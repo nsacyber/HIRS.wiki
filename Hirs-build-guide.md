@@ -75,7 +75,7 @@ Due to the nature of Java build tools, Gradle manages all of the dependencies an
 
 #### Building on the CLI with Gradle Wrapper
 
-Only a few Gradle commands are necessary for building HIRS and its sub-projects. As mentioned in the previous section on [Gradle](#gradle), a Gradle Wrapper is provided and sHIRS TPM v2.0 Provisioner.NEThould be preferred when building the project. It's easily spotted as the `gradlew` and `gradlew.bat` files. The following commands use the wrapper. They can be used with Gradle directly, but this is discouraged.
+Only a few Gradle commands are necessary for building HIRS and its sub-projects. As mentioned in the previous section on [Gradle](#gradle), a Gradle Wrapper is provided and should be preferred when building the project. It's easily spotted as the `gradlew` and `gradlew.bat` files. The following commands use the wrapper. They can be used with Gradle directly, but this is discouraged.
 
 1. Navigate to the root of the HIRS project directory.
 2. Run the following command to build and test the ACA and TPM v1.2 Provisioner sub-projects:

@@ -6,14 +6,14 @@ This convenience section has been provided to quickly get new developers and the
 
 ## Table of Contents
 
-* [HIRS ACA](#quick-start-complete-build)
+* [HIRS ACA](#hirs-aca)
     * [Using the ACA Docker Image](#using-the-aca-docker-image)
     * [Cloning the HIRS ACA](#cloning-the-HIRS-ACA)
     * [Dependency Install Commands](#dependency-install-commands)
     * [Building the HIRS ACA from Source](#building-the-HIRS-ACA-from-source)
     * [Packaging](#packaging)
     * [Installing Packages](#installing)
-* [HIRS TPM v2.0 Provisioner.NET](hirs-tpm-v2.0-provisioner.net)
+* [HIRS TPM v2.0 Provisioner.NET](#hirs-tpm-v2.0-provisioner.net)
 
 ## HIRS ACA
 

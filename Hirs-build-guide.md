@@ -8,9 +8,9 @@ This convenience section has been provided to quickly get new developers and the
 
 * [HIRS ACA](#quick-start-complete-build)
     * [Using the ACA Docker Image](#using-the-aca-docker-image)
-    * [Building the HIRS ACA from Source](#building-the-HIRS-ACA-from-source)
+    * [Cloning the HIRS ACA](#cloning-the-HIRS-ACA)
     * [Dependency Install Commands](#dependency-install-commands)
-    * [Building](#building)
+    * [Building the HIRS ACA from Source](#building-the-HIRS-ACA-from-source)
     * [Packaging](#packaging)
     * [Installing Packages](#installing)
 * [HIRS TPM v2.0 Provisioner.NET](hirs-tpm-v2.0-provisioner.net)
@@ -38,7 +38,7 @@ Use the following URL for viewing the ACA Portal:
 ```
 https:localhost:8443/
 ```
-### Building the HIRS ACA from Source
+### Cloning the HIRS ACA
 Obtain a copy of the HIRS source code (Clone the HIRS project):
 ```
 git clone https://github.com/nsacyber/HIRS.git
@@ -61,7 +61,7 @@ sudo apt-get install openjdk-17-jdk git
 sudo yum install java-1.17.0-openjdk-devel git
 ```
 
-### Building
+### Building the HIRS ACA from Source
 
 #### Building with Gradle Wrapper
 The [Gradle Build Tool](https://gradle.org/) is used to generate platform-dependent build files, run tests, and manage deployment packaging. In particular, the HIRS project relies on the Gradle Wrapper to maintain consistent versioning for Gradle across all developers. Presently, the target Gradle version is 8.10, and it is expected that any updates to Gradle files be checked against the Wrapper or, at the very least, the 8.10 version of Gradle to ensure that no change in minimum Gradle version has occurred.

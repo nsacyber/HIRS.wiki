@@ -1,10 +1,9 @@
-# HIRS ACA Getting Started Guide for Centos 7.4 or Newer
-
+# HIRS ACA Getting Started Guide
+or Centos 7.4 or Newer
 1. Setup the Attestation CA and Client (refers to the [Installation Notes](https://github.com/nsacyber/HIRS/wiki/installation_notes) page)
    1. [Install a HIRS Server](https://github.com/nsacyber/HIRS/wiki/installation_notes#installing-the-aca) 
    1. Enable your client device's TPM in its BIOS (typically defaults to disabled)
    1. [Install the HIRS provisioner](https://github.com/nsacyber/HIRS/wiki/installation_notes#installing-the-provisioner) on a TPM-enabled device
-   1. [Install the PACCOR utility](https://github.com/nsacyber/HIRS/wiki/installation_notes#installing-paccor) on a TPM-enabled device.
    1. [Test the HIRS Client/Server setup](#test-the-hirs-client_server-setup)
 1. Configure the Attestation CA to perform Endorsement Credential Validation
    1. Determine the TPM Manufacturer using the [ACA Portal](#using-the-aca-portal) or the [command line utilities](#using-the-command-line). 
@@ -22,7 +21,12 @@
 ![ACA_Default_Policy](https://github.com/nsacyber/HIRS/blob/master/images/ACA_Default_Policy.jpg)
  
 2.	On the client, issue the following command in a terminal:<br>
-`> sudo tpm_aca_provision`
+
+On Linux:
+`sudo tpm_aca_provision`
+
+On Windows open a powershell terminal as an administrator:
+`tpm_acaPprovision`
 
 3.	Select the Validation Reports tab to see the status of the request:![ACA_ValidationReport_Default_Policy]
 ![ACA_ValidationReport_Default_Policy](https://github.com/nsacyber/HIRS/blob/master/images/ACA_ValidationReport_Default_Policy.jpg) 
@@ -47,25 +51,17 @@ Identify the Client’s TPM manufacturer and obtain a copy of the TPM Manufactur
 
 1. Determine if the device is a TPM 1.2 or TPM2.0 (should be listed of the devices spec sheet).<br>
 ```
-> dmesg | grep -i tpm
+> tpm2_getcap properties-fixed
 ```
-Example output:
+Typical output:
 ```
-[    0.579288] tpm_tis 00:07: 1.2 TPM (device-id 0x0, rev-id 78
+TPM2_PT_MANUFACTURER:
+  raw: 0x49465800
+  value: "IFX"
 ```
-2. Copy the get_ek.sh script from the scripts folder of the HIRS projects
-```
-> sudo get_ek.sh | openssl x509 -inform der -noout  -issuer
-```
-Example output:```issuer= /C=CH/O=STMicroelectronics NV/CN=STM TPM EK Intermediate CA 02```
-
-NOTE: <br> 
-```O=``` refers to the TPM Manufacturer <br>
-```CN=``` refers to the signer of the EK certificate which, in this case, is an intermediate CA (indicates at least one more CA cert is needed). <br>
-```CA 02``` implies there is more than 1 CA, so select the correct certificates.
+Where the value can be found in the [TCG Vendor ID Registry](https://trustedcomputinggroup.org/resource/vendor-id-registry/) .
 
 Now you are ready to download the TPM Manufactures Root and Intermediate Certificate Chains
-
 
 # Download TPM Trust Chains
 
@@ -107,7 +103,7 @@ under the Endorsement column links back the Endorsement Credential obtained from
 
 # Generating Platform Certificate Test Patterns
 
-The HIRS Open Source release contains a Platform Certificate test generator (PACCOR) that can be used for generating Platform Credentials used for testing purposes. Follow the instructions for installing PACCOR before continuing. The PACCOR documentation contains instructions for configuring it for Platform Credential generation.
+The HIRS Open Source release contains a [Platform Certificate test generator (PACCOR)](https://github.com/nsacyber/paccor) that can be used for generating Platform Credentials used for testing purposes. Follow the instructions for installing PACCOR before continuing. The PACCOR documentation contains instructions for configuring it for Platform Credential generation.
 
 PACCOR currently supports the following fields as default components (although more can be added) within the Platform Credential:
 

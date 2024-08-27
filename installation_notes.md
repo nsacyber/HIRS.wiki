@@ -43,11 +43,11 @@ There are several options for installing and running a HIRS ACA:
 There are several prerequisites required to run the ACA (Note: this section is not required when running an ACA Docker image). To install the prerequisites:
 On RHEL based systems:
 ```
-sudo dnf install java-1.17.0 wget tpm2-tools mariadb
+sudo dnf install java-1.17.0 wget tpm2-tools mariadb-server
 ```
 On Debian based systems
 ```
-sudo apt-get install openjdk-17-jdk git tpm2-tools 
+sudo apt-get install openjdk-17-jdk git tpm2-tools mariadb-server
 ```
 ### Using the ACA Docker Image
 An ACA Docker image is now automatically created for each release. This is the preferred way to run/test an ACA. See the [packages page](https://github.com/orgs/nsacyber/packages?repo_name=HIRS) for a complete list of published ACA Docker images. 
@@ -79,7 +79,7 @@ sudo dnf install HIRS_AttestationCA*.rpm
 To install the ACA on Ubuntu Linux, download the latest rpm from the [release page](https://github.com/nsacyber/HIRS/releases), then run the command
 
 ```
-sudo apt-get install ./HIRS_AttestationCA*.deb
+sudo apt-get install ./hirs-attestationca*.deb
 ```
 # Install using packages created from Source
 

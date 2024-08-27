@@ -1,21 +1,21 @@
 # HIRS ACA Getting Started Guide
 
-1. Setup the Attestation CA and Client (refers to the [Installation Notes](https://github.com/nsacyber/HIRS/wiki/installation_notes) page)
-   1. [Install a HIRS Server](https://github.com/nsacyber/HIRS/wiki/installation_notes#installing-the-aca) 
-   1. Enable your client device's TPM in its BIOS (typically defaults to disabled)
+1. Set up the Attestation CA and Client (refers to the [Installation Notes](https://github.com/nsacyber/HIRS/wiki/installation_notes) page)
+   1. [Install a HIRS server](https://github.com/nsacyber/HIRS/wiki/installation_notes#installing-the-aca) 
+   1. Enable your client device's TPM in its BIOS (typically defaults to enabled)
    1. [Install the HIRS provisioner](https://github.com/nsacyber/HIRS/wiki/installation_notes#installing-the-provisioner) on a TPM-enabled device
-   1. [Test the HIRS Client/Server setup](#test-the-hirs-client_server-setup)
+   1. [Test the HIRS client/server setup](#test-the-hirs-client_server-setup)
 1. Configure the Attestation CA to perform Endorsement Credential Validation
-   1. Determine the TPM Manufacturer using the [ACA Portal](#using-the-aca-portal) or the [command line utilities](#using-the-command-line). 
-   1. [Download the TPM Manufacturers trust chains](#download-tpm-trust-chains)
+   1. Determine the TPM manufacturer using the [ACA Portal](#using-the-aca-portal) or the [command line utilities](#using-the-command-line)
+   1. [Download the TPM manufacturers trust chains](#download-tpm-trust-chains)
    1. [Upload TPM trusted certificates to the ACA](#upload-trusted-certificates-into-the-aca)
-   1. [Test the EK Credential Validation](#test-ek-credential-validation)
+   1. [Test the EK Credential validation](#test-ek-credential-validation)
 1. Configure the Attestation CA to perform Platform Credential Validation
    1. [Generating Platform Certificate Test Patterns](#generating-platform-certificate-test-patterns)
    1. [Upload the Platform Credential and self-signed root test CA certificates into the ACA](#upload-platform-credentials-into-the-aca)
      1. [Test the Credential validation on the device with the TPM](#platform-credential-validation)
 
-# Test the HIRS Client_Server setup
+# Test the HIRS Client_Server Setup
 
 1.	Make sure to disable all Credential Validations on the Policy page of the ACA:
 ![ACA_Default_Policy](https://github.com/nsacyber/HIRS/blob/master/images/ACA_Default_Policy.jpg)
@@ -25,7 +25,7 @@
 On Linux:
 `sudo tpm_aca_provision`
 
-On Windows open a powershell terminal as an administrator:
+On Windows open a PowerShell terminal as an administrator:
 `tpm_acaPprovision`
 
 3.	Select the Validation Reports tab to see the status of the request:![ACA_ValidationReport_Default_Policy]
@@ -34,8 +34,8 @@ On Windows open a powershell terminal as an administrator:
 ![GreenCheckIcon](https://github.com/nsacyber/HIRS/blob/master/images/GreenCheckIcon.jpg)
 under the Result column indicates success. Note that there are no checks in the Endorsement, Platform, or Platform Attributes columns. The current policy setting did not require any credential validation.
 
-# Obtain the device's TPM Manufacturer's Root and Intermediate CA certificates
-In an operational environment, the TPM manufacturer should be determined by consulting system specifications issued by the vendor at purchase time. However for this proof-of-concept, it is acceptable to look up the manufacturer from the local device.
+# Obtain the Device's TPM Manufacturer's Root and Intermediate CA Certificates
+In an operational environment, the TPM manufacturer should be determined by consulting system specifications issued by the vendor at purchase time. However, for this proof-of-concept, it is acceptable to look up the manufacturer from the local device.
 ## Using the ACA Portal
 
 Even though the Endorsement Credential was not required by the ACA during provisioning, it should have been delivered as part of the request. 
@@ -47,9 +47,9 @@ Even though the Endorsement Credential was not required by the ACA during provis
 
 ## Using the Command Line
 
-Identify the Client’s TPM manufacturer and obtain a copy of the TPM Manufacturers Trust Chain (one or more x.509 certificates used to validate Endorsement Credentials).
+Identify the client’s TPM manufacturer and obtain a copy of the TPM manufacturer's trust chain (one or more x.509 certificates used to validate Endorsement Credentials).
 
-1. Determine the manufacturer of the TPM.<br>
+Determine the manufacturer of the TPM.<br>
 ```
 > tpm2_getcap properties-fixed
 ```
@@ -59,16 +59,16 @@ TPM2_PT_MANUFACTURER:
   raw: 0x49465800
   value: "IFX"
 ```
-Where the value can be found in the [TCG Vendor ID Registry](https://trustedcomputinggroup.org/resource/vendor-id-registry/) .
+Where the value can be found in the [TCG Vendor ID Registry](https://trustedcomputinggroup.org/resource/vendor-id-registry/).
 
-Now you are ready to download the TPM Manufactures Root and Intermediate Certificate Chains
+Now you are ready to download the TPM manufacturer's root and intermediate certificate chains
 
 # Download TPM Trust Chains
 
-The best single source for TPM Manufacturer CA certificates is kept by Microsoft:
+The best single source for TPM manufacturer CA certificates is kept by Microsoft:
 https://docs.microsoft.com/en-us/windows-server/virtualization/guarded-fabric-shielded-vm/guarded-fabric-install-trusted-tpm-root-certificates
 
-Some TPM Manufacturers have TPM CA certificates available on the web (not a complete list):
+Some TPM manufacturers have TPM CA certificates available on the web (not a complete list):
 
 Infineon: https://www.infineon.com/cms/en/product/promopages/optiga_tpm_certificates/#SLB9670xx2.0
 
@@ -85,9 +85,10 @@ Navigate to the Trust Chain Management Page and click on the ![AddIcon](https://
 
 You can load a single certificate or all the certificates provided by the manufacturer at this stage. Just note that while there could be dozens of manufacturer certificates, typically only a few are needed.
 
-For the Endorsement Credential, the issuer certificate and the certificates of any of its subsequent issuers are needed. There may be several, depending upon the PKI configuration of the Manufacturer.
+For the Endorsement Credential, the issuer certificate and the certificates of any of its subsequent issuers are needed. There may be several, depending upon the PKI configuration of the manufacturer.
 
 # Test EK Credential Validation
+
 1.	Navigate to the Policy page and enable Endorsement Credential Validation by selecting the edit icon    
 ![EditIcon](https://github.com/nsacyber/HIRS/blob/master/images/EditIcon.jpg) next to the Endorsement Credential Validation label:
 ![ACA_EKValidate_Policy.](https://github.com/nsacyber/HIRS/blob/master/images/ACA_EKValidate_Policy.jpg)
@@ -103,7 +104,7 @@ under the Endorsement column links back the Endorsement Credential obtained from
 
 # Generating Platform Certificate Test Patterns
 
-The HIRS Open Source release contains a [Platform Certificate test generator (PACCOR)](https://github.com/nsacyber/paccor) that can be used for generating Platform Credentials used for testing purposes. Follow the instructions for installing PACCOR before continuing. The PACCOR documentation contains instructions for configuring it for Platform Credential generation.
+The HIRS open source release contains a [Platform Certificate test generator (PACCOR)](https://github.com/nsacyber/paccor) that can be used for generating Platform Credentials used for testing purposes. Follow the instructions for installing PACCOR before continuing. The PACCOR documentation contains instructions for configuring it for Platform Credential generation.
 
 PACCOR currently supports the following fields as default components (although more can be added) within the Platform Credential:
 
@@ -115,9 +116,9 @@ PACCOR currently supports the following fields as default components (although m
 * Hard Drive/SSD
 * NIC
 
-## Create a Platform Credential and self signed test root CA Key Pair
+## Create a Platform Credential and Self Signed Test Root CA Key Pair
 
-PACCOR creates a self signed certificate that can be used as a Root CA certificate and a Platform Credential based on the component information from the current device. The Platform Credential that is produced is signed by the self-signed Root CA certificate. Together, these two certificates are referred to as "test patterns". To create a test pattern, run the PACCOR provided pc_testgen.sh script (as root).<br>
+PACCOR creates a self signed certificate that can be used as a root CA certificate and a Platform Credential based on the component information from the current device. The Platform Credential that is produced is signed by the self-signed root CA certificate. Together, these two certificates are referred to as "test patterns". To create a test pattern, run the PACCOR provided pc_testgen.sh script (as root).<br>
 
 `> sudo sh /opt/paccor/scripts/pc_certgen.sh`
 
@@ -130,11 +131,12 @@ Test patterns will be placed in the /opt/paccor/scripts/pc_testgen directory. Pe
 `> sudo chmod 744 /opt/paccor/scripts/pc_testgen/platform_cert*.crt`
  
 ### Upload the Platform Manufacturer's CA Certificates
-The platform Manufactures CA Certificate (or the test CA certificate created (in the above sequence) needs to be uploaded in the ACA trust store. Select the ![AddIcon](https://github.com/nsacyber/HIRS/blob/master/images/AddIcon.jpg)symbol:
+
+The platform manufacturer's CA certificate (or the test CA certificate created in the above sequence) needs to be uploaded in the ACA trust store. Select the ![AddIcon](https://github.com/nsacyber/HIRS/blob/master/images/AddIcon.jpg)symbol:
 
 ![ACA_Import_Trust_Chain_Cert](https://github.com/nsacyber/HIRS/blob/master/images/ACA_Import_Trust_Chain_Cert.jpg)
  
-Then select the Platform CA certificate(s) to be uploaded.
+Then select the platform CA certificate(s) to be uploaded.
 
 ### Upload Platform Credentials into the ACA
 
@@ -142,7 +144,8 @@ Upload the Platform Credentials to the ACA via the ACA's Platform Credential pag
 
 ![ACA_Import_Platform_Cred](https://github.com/nsacyber/HIRS/blob/master/images/ACA_Import_Platform_Cred.jpg)
 
-### Set the ACA policy to process Platform Credentials
+### Set the ACA Policy to Process Platform Credentials
+
 1.	Navigate to the Policy page and enable Platform Credential Validation by selecting the edit icon  ![EditIcon](https://github.com/nsacyber/HIRS/blob/master/images/EditIcon.jpg) next to the Platform Credential label. Then do the same for Platform Credential Attributes Validation.
 ![ACA_PCValidate_Policy](https://github.com/nsacyber/HIRS/blob/master/images/ACA_PCValidate_Policy.jpg)
 # Platform Credential Validation

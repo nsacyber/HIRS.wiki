@@ -12,8 +12,8 @@ This convenience section has been provided to quickly get new developers and the
     * [Dependency Install Commands](#dependency-install-commands)
     * [Building the HIRS ACA from Source](#building-the-HIRS-ACA-from-source)
     * [Packaging](#packaging)
-    * [Installing Packages](#installing)
-* [HIRS TPM v2.0 Provisioner.NET](#hirs-tpm-v2.0-provisioner.net)
+* [HIRS Provisioner.NET](#hirs-provisioner)
+* [Installing Packages](#installing)
 
 ## HIRS ACA
 
@@ -112,8 +112,10 @@ gradle clean build
 ```
 ./gradlew clean buildDeb
 ```
-## HIRS TPM v2.0 Provisioner.NET
-Follow the instructions for setting up the HIRS_Provisioner.NET in the [HIRS_Provisioner.NET Readme](https://github.com/nsacyber/HIRS/blob/master/HIRS_AttestationCAPortal/src/main/webapp/docs/HIRS%20.NET%20Provisioner%20Readme_2.2.pdf).
+
+## HIRS Provisioner
+
+Follow the instructions for building the HIRS_Provisioner.NET in the [HIRS_Provisioner.NET Readme](https://github.com/nsacyber/HIRS/blob/master/HIRS_AttestationCAPortal/src/main/webapp/docs/HIRS%20.NET%20Provisioner%20Readme_2.2.pdf).
 
 ## Installing
 

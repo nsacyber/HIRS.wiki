@@ -7,7 +7,7 @@ The ACA main function is to create an Attestation Identity Credential for a devi
 * Validation of the TPM's Endorsement or Platform Credentials 
 * Validate the Endorsement Credential (typical PKI Cert validation: signatures, expiration dates, etc.) 
 * Validate the Platform Credential (same basic certificate validation as the Endorsement Credential) 
-* Check Platform Credential parameters against the device holding the TPM. (mainly motherboard and chassis serial numbers at this point). 
+* Check Platform Credential parameters against the device holding the TPM. 
 * Check Firmware measurements provided by the OEM against the eventLog created by device startup.  
 
 Please use the menu on the rightmost column to navigate the HIRS wiki pages.

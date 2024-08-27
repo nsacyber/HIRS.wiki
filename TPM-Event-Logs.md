@@ -1,5 +1,5 @@
 # Background
-The TPM Event log is defined in the [TCG PC Client Platform Firmware Profile](https://trustedcomputinggroup.org/wp-content/uploads/TCG_PCClientSpecPlat_TPM_2p0_1p04_pub.pdf) which is referred to as the **"PFP"**. The Event log contains all the hashes that get extended into the TPM PCRs values during the boot cycle, so one can recreate the resultant PCRs by extending the values within this file, therefore TPM PCR List may not be needed. This file will be needed to show what each PCR covers and to provide details should TPM Quote verification fail.
+The TPM Event log is defined in the [TCG PC Client Platform Firmware Profile](https://trustedcomputinggroup.org/resource/pc-client-specific-platform-firmware-profile-specification/) which is referred to as the **"PFP"**. The Event log contains all the hashes that get extended into the TPM PCRs values during the boot cycle, so one can recreate the resultant PCRs by extending the values within this file, therefore TPM PCR List may not be needed. This file will be needed to show what each PCR covers and to provide details should TPM Quote verification fail.
 
 For Linux the Event log file has the following path: /sys/kernel/security/tpm0/binary_bios_measurements. It is a binary with a "C" style structure for each event which has the following format:
 ```

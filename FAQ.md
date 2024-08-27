@@ -21,11 +21,12 @@ The Attestation Certificate Authority (ACA) is a specialized Certificate Authori
 The ACA plays a role in the acceptance testing of the product/device after delivery of any [Trusted Platform Module (TPM) enabled device](https://trustedcomputinggroup.org/trusted-platform-module-tpm-summary/). The ACA can be configured to validate both TPM Endorsement Credentials and Platform Credentials as part of the TPM provisioning process (the acceptance test) that it performs. The validation process can be used to verify the OEM of the devices and sub components in the  process.
 
 ### What does the ACA do to Provision a TPM?
-The ACA main function is to create an Attestation Identity Credential for a device holding a TPM. There are a few policy options that the ACA Portal will support:
-* No Validation of the TPM's Endorsement or Platform Credentials
-* Validate the Endorsement Credential (typical PKI Cert validation: signatures, expiration dates, etc.)
-* Validate the Platform Credential (same basic certificate validation as the Endorsement Credential)
-* Check Platform Credential parameters against the device holding the TPM. (mainly motherboard and chassis serial numbers at this point).
+The ACA main function is to create an Attestation Identity Credential for a device holding a TPM. There are a few policy options that the ACA Portal will support: 
+* Validation of the TPM's Endorsement or Platform Credentials 
+* Validate the Endorsement Credential (typical PKI Cert validation: signatures, expiration dates, etc.) 
+* Validate the Platform Credential (same basic certificate validation as the Endorsement Credential) 
+* Check Platform Credential parameters against the device holding the TPM. (mainly motherboard and chassis serial numbers at this point). 
+* Check Firmware measurements provided by the OEM against the eventLog created by device startup. 
 
 ### Is the ACA intended for use in an operational system?
 No. The ACA is a proof of concept prototype that is intended to demonstrate a capability for provisioning a TPM and supporting TCG defined supply chain validation. It does not have many features that an operational CA would require.
@@ -37,31 +38,28 @@ There are many security related features that the ACA would need to incorporate 
 * Support for Attestation certificate revocation (although this could be handled by a intermediate CA)
 
 ### Does the ACA support both TPM version 1.2 and TPM version 2.0?
-Currently the ACA and TPM Provisioner only support TPM 1.2. TPM 2.0 support is expected early 2018.
+Currently the ACA and TPM Provisioner only supports TPM 2.0 support only. 
 ### What Operating systems will the ACA support?
-The ACA support installation packages for RPM based systems (e.g. Redhat, Centos, etc.) 7.X release.
+Please refer to the [Supported Platform section](https://github.com/nsacyber/HIRS/wiki/installation_notes#supported-platforms) on the installation notes page.  
 
 ### What Operating systems will the TPM provisioner support?
-The HIRS ACA supports installation on CentOS 6 and 7 instances. The TPM provisioner will support both Centos 6 and 7 RPMs with future plans for Deb based Systems (Ubuntu 16.X). Note that due to limitation of the version of tpm-tools in Centos 6, the Supply Chain validation feature will not work in Centos 6.
-
-| OS | ACA          | TPM 1.2 AIC        | TPM 1.2 Supply Chain | TPM 2.0 AIC | TPM 2.0 Supply Chain |
-|--------------|----------------|------------|------------|------------|------------|
-| Centos 6         |Yes  | Yes | No | No | No |
-| Centos 7         |Yes  | Yes | Yes | Yes | Yes |
+Please refer to the [Supported Platform section](https://github.com/nsacyber/HIRS/wiki/installation_notes#supported-platforms) on the installation notes page.  
 
 ### What devices and/or specific TPM's has the TPM provisioner been tested on?
 | Manufacturer | Model          | TPM        |
 |--------------|----------------|------------|
 | Dell         |OptiPlex  9020  | STM 1.2.1.1|
-| Dell         |PowerEdge R630  | WEC 1.2.4.15|
+| Dell         |Latitude 5540   | STM ST33 TPHF|
+| Dell         |PowerEdge R640  | Nuvaton RLS NPCT |  
 | Dell         |Precision 7520  | Nuvoton NPCT6xx   |
 | Dell         |Optiplex 7040   | Nuvoton NPCT6xx  |
-| HP           |ProLiant DL360p | Infineon 1.2.3.17 |
-| HP           |EliteBook 850 G3| Infineon SLB 9670 TPM2.0   |
+| HPE          |ProLiant DL360p | Infineon 1.2.3.17 |
+| HP           |EliteBook 850 G3| Infineon SLB 9670 |
+| HP           |ZBook Studio  G9 | Infineon SLB9  |
   
 ### How can I get involved with ACA development?
-Currently we are still setting up the Project on Github, but expect to setup pull requests for the general public soon.  
+Currently we are accepting pull requests from the general public soon.  
 ### What future capabilities are envisioned for the ACA?
 Future (planned) capabilities include:
-* Manifest (SWID based) golden baselines
-* Update to the to be released version of the Platform Credential specification.
+* [Security Protocols and Data Models (SPDM)](https://www.dmtf.org/standards/spdm) support
+* Network Gear (routers and switched) support 

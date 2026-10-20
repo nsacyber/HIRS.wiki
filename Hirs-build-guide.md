@@ -52,13 +52,13 @@ The following commands have been provided to quickly install the necessary devel
 #### Debian
 
 ```
-sudo apt-get install openjdk-17-jdk git 
+sudo apt-get install openjdk-25-jdk git 
 ```
 
 #### RHEL
 
 ```
-sudo yum install java-1.17.0-openjdk-devel git
+sudo yum install java-25-openjdk-devel git
 ```
 
 ### Building the HIRS ACA from Source
